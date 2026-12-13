@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * DIFFERENT. anonymous vote counter (Google Apps Script, bound to a Google Sheet).
  *
