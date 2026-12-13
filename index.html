@@ -895,7 +895,7 @@ function tick(){const ms=Math.max(0,drop-Date.now());const d=Math.floor(ms/864e5
   if(ms===0)$('#cdWhen').textContent='Series 02 is out now.'}
 tick();setInterval(tick,1000);
 /* ---------- anonymous voting: picks are kept on this device and, when live, counted on Tom's Google Sheet ---------- */
-const VC={"url": "", "season": "S02", "close": "2027-03-27T10:00:00+10:00", "hosts": ["thomas-troy.com", "thomas-b-troy.github.io", "localhost", "127.0.0.1"]};
+const VC={"url": "https://script.google.com/macros/s/AKfycbzFKngvIRo4EiZaHevYZvzIlGx76vxobP0P--DHeNjlwesl2VPF1Xctn2ulZFmsE0HXwA/exec", "season": "S02", "close": "2027-03-27T10:00:00+10:00", "hosts": ["thomas-troy.com", "thomas-b-troy.github.io", "localhost", "127.0.0.1"]};
 const LIVE=!!VC.url&&VC.hosts.some(h=>location.hostname===h||location.hostname.endsWith('.'+h));
 const closed=()=>Date.now()>=Date.parse(VC.close);
 const V={rate:{},msgs:[],next:{},ideas:[],sent:{},season:VC.season};
