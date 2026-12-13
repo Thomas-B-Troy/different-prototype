@@ -332,9 +332,28 @@ dialog::backdrop{background:#000b}
 .dl .dv .fan{height:300px;width:100%}.dl .dv .fan img{max-height:220px}
 .dl .dc{padding:24px;display:flex;flex-direction:column;gap:10px}
 .dl .dc h3{font-size:40px}
+dialog.wide{width:min(980px,calc(100% - 24px))}
+.dl.tz{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.dl.tz .dv{place-items:stretch;padding:18px;min-height:0;align-content:start}
+.tsv{width:100%;box-sizing:border-box;overflow:auto;max-height:62vh;max-width:100%;padding:4px 8px 8px 0;-webkit-overflow-scrolling:touch}
+.tsg{display:grid;width:max-content;margin:0 auto}
+.tsg svg{display:block;overflow:visible}.tsg svg line{stroke:#F4F1EA;stroke-width:1}.tsg svg text{fill:#F4F1EA;font:700 10px/1 system-ui,sans-serif}
+.dl .dv .tsg img{max-height:none;max-width:none;display:block}
+.tsn{margin:10px 0 0;text-align:center}.tsn b{font-size:15px}
+.tsn button,.linkb{background:none;border:0;color:var(--lime);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;padding:4px}
+.tsp{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px}
+.tsp button{flex:0 0 52px;height:52px;border-radius:10px;border:2px solid #ffffff30;background:#0003;padding:4px;cursor:pointer}
+.tsp button[aria-selected=true]{border-color:var(--lime)}.dl .dv .tsp img{max-height:100%;width:100%;object-fit:contain}
+.szp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.szp button{border:2px solid #ffffff30;border-radius:14px;background:none;color:inherit;padding:10px 6px;font:inherit;cursor:pointer;text-align:center;line-height:1.25}
+.szp button b{display:block;font-size:15px}.szp button span{font-size:13px;opacity:.85}
+.szp button[aria-checked=true]{border-color:var(--lime);background:#D0F53B14}
+.cal{display:grid;gap:12px;justify-items:center;padding:8px;width:100%;box-sizing:border-box}.cal p{max-width:100%;white-space:normal;text-align:center}
+.cal .card-o{border:2px dashed var(--lime);border-radius:3.2mm;background:#D0F53B10}
+.cal input{width:min(320px,100%);accent-color:var(--lime)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#191B24;color:#fff;font-size:22px;z-index:2}
 @media(max-width:760px){.hero-in{grid-template-columns:1fr;min-height:0;padding-top:24px}.stage{max-height:420px;order:-1;width:min(100%,420px);margin:0 auto}
-.mate{grid-template-columns:1fr}.mate.flip .mate-art{order:0}.imp-grid,.dl{grid-template-columns:1fr}.dl .dv{min-height:220px}.dl .dv img{max-height:240px}.pname{display:none}}
+.mate{grid-template-columns:1fr}.mate.flip .mate-art{order:0}.imp-grid,.dl,.dl.tz{grid-template-columns:1fr}.dl .dv{min-height:220px}.dl .dv img{max-height:240px}.pname{display:none}}
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -523,43 +542,43 @@ dialog::backdrop{background:#000b}
     <div class="cards" id="cards"><article class="card" data-id="pixel-duo" data-cat="duo" data-chars="pixel" data-q="pixel duo pack pixel duo packs">
   <button class="cv" data-detail="pixel-duo" aria-label="View Pixel duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Pixel duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Duo packs</span><h3>Pixel duo pack</h3>
-  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <p class="pr">A$11.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="pixel-duo">Add to cart</button></div></article><article class="card" data-id="boo-duo" data-cat="duo" data-chars="boo" data-q="boo duo pack boo duo packs">
   <button class="cv" data-detail="boo-duo" aria-label="View Boo duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="Boo duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/quiet.webp" width="262" height="250" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Duo packs</span><h3>Boo duo pack</h3>
-  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <p class="pr">A$11.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="boo-duo">Add to cart</button></div></article><article class="card" data-id="glitch-duo" data-cat="duo" data-chars="glitch" data-q="glitch duo pack glitch duo packs">
   <button class="cv" data-detail="glitch-duo" aria-label="View Glitch duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Glitch duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/notabug.webp" width="426" height="203" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Duo packs</span><h3>Glitch duo pack</h3>
-  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <p class="pr">A$11.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="glitch-duo">Add to cart</button></div></article><article class="card" data-id="chaosa-duo" data-cat="duo" data-chars="chaosa" data-q="nova duo pack nova duo packs">
   <button class="cv" data-detail="chaosa-duo" aria-label="View Nova duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/cha-a-001-np3.webp" width="339" height="395" alt="Nova duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/perfectly.webp" width="297" height="207" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Duo packs</span><h3>Nova duo pack</h3>
-  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <p class="pr">A$11.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="chaosa-duo">Add to cart</button></div></article><article class="card" data-id="chaosb-duo" data-cat="duo" data-chars="chaosb" data-q="riot duo pack riot duo packs">
   <button class="cv" data-detail="chaosb-duo" aria-label="View Riot duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="Riot duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/embrace.webp" width="234" height="227" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Duo packs</span><h3>Riot duo pack</h3>
-  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <p class="pr">A$11.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="chaosb-duo">Add to cart</button></div></article><article class="card" data-id="shred-duo" data-cat="duo" data-chars="shred" data-q="shred duo pack shred duo packs">
   <button class="cv" data-detail="shred-duo" aria-label="View Shred duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="Shred duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/flow.webp" width="308" height="274" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Duo packs</span><h3>Shred duo pack</h3>
-  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <p class="pr">A$11.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="shred-duo">Add to cart</button></div></article><article class="card" data-id="pack-quiet" data-cat="crew" data-chars="pixel boo" data-q="recharge crew pack pixel boo crew packs">
   <button class="cv" data-detail="pack-quiet" aria-label="View Recharge crew pack"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Recharge crew pack" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/quiet.webp" width="262" height="250" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Crew packs</span><h3>Recharge crew pack</h3>
-  <p class="pr">A$19.95 <small>illustrative</small></p>
+  <p class="pr">A$19.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="pack-quiet">Add to cart</button></div></article><article class="card" data-id="pack-weird" data-cat="crew" data-chars="chaosa chaosb" data-q="make it weird crew pack nova riot crew packs">
   <button class="cv" data-detail="pack-weird" aria-label="View Make it weird crew pack"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/cha-a-001-np3.webp" width="339" height="395" alt="Make it weird crew pack" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/perfectly.webp" width="297" height="207" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/embrace.webp" width="234" height="227" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Crew packs</span><h3>Make it weird crew pack</h3>
-  <p class="pr">A$19.95 <small>illustrative</small></p>
+  <p class="pr">A$19.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="pack-weird">Add to cart</button></div></article><article class="card" data-id="pack-build" data-cat="crew" data-chars="glitch shred" data-q="build and ride crew pack glitch shred crew packs">
   <button class="cv" data-detail="pack-build" aria-label="View Build and ride crew pack"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Build and ride crew pack" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/notabug.webp" width="426" height="203" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/flow.webp" width="308" height="274" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Crew packs</span><h3>Build and ride crew pack</h3>
-  <p class="pr">A$19.95 <small>illustrative</small></p>
+  <p class="pr">A$19.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="pack-build">Add to cart</button></div></article><article class="card" data-id="series-01" data-cat="complete" data-chars="pixel boo glitch chaosa chaosb shred" data-q="complete series 01 pixel boo glitch nova riot shred complete series">
   <button class="cv" data-detail="series-01" aria-label="View Complete Series 01"><div class="fan n6"><span style="--i:-2.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Complete Series 01" loading=lazy decoding="async"></span><span style="--i:-1.5"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/quiet.webp" width="262" height="250" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="" loading=lazy decoding="async"></span><span style="--i:2.5"><img class="" src="art/notabug.webp" width="426" height="203" alt="" loading=lazy decoding="async"></span></div></button>
   <div class="ci"><span class="cc">Complete series</span><h3>Complete Series 01</h3>
-  <p class="pr">A$34.95 <small>illustrative</small></p>
+  <p class="pr">A$34.95 <small>7.5 cm · 3 sizes inside</small></p>
   <button class="btn sm" data-add="series-01">Add to cart</button></div></article></div>
     <p class="empty" id="empty" hidden>Nothing matches that. Try another character or clear the search.</p>
   </div>
@@ -650,7 +669,7 @@ dialog::backdrop{background:#000b}
 </section>
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.9 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v2.0 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
@@ -679,6 +698,41 @@ let S={items:{},rate:5,gst:false,charity:'beyondblue'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('different-proto-v1')||'{}'))}catch(e){}
 S.rate=5;S.gst=false; /* fixed business settings, not visitor controls */
 const save=()=>{try{localStorage.setItem('different-proto-v1',JSON.stringify(S))}catch(e){}};
+/* ---------- sizes: each pack comes in one size for all its stickers (prices illustrative) ---------- */
+const SIZES=[{k:'s',cm:5,name:'Small',f:.8},{k:'m',cm:7.5,name:'Standard',f:1},{k:'l',cm:10,name:'Large',f:1.4}];
+const SZ=Object.fromEntries(SIZES.map(s=>[s.k,s]));
+const cparse=k=>{const [id,sz]=String(k).split('@');return{id,sz:SZ[sz]?sz:'m'}};
+const ckey=(id,sz)=>id+'@'+(SZ[sz]?sz:'m');
+const priceOf=(id,sz)=>Math.max(1.95,Math.round(PROD[id].price*SZ[sz].f)-0.05);
+Object.keys(S.items||{}).forEach(k=>{if(!k.includes('@')){S.items[ckey(k,'m')]=(S.items[ckey(k,'m')]||0)+S.items[k];delete S.items[k]}});
+/* real size on screen: browsers can't know the physical screen, so start from a device-type estimate and let people match a card to make it exact */
+function pxcm(){let s=0;try{s=+localStorage.getItem('different-pxcm')}catch(e){}
+  if(s>=15&&s<=120)return{v:s,cal:true};
+  const sw=Math.min(screen.width,screen.height),coarse=matchMedia('(pointer:coarse)').matches;
+  return{v:coarse?(sw<600?62:52):40,cal:false}}
+const f1=n=>(Math.round(n*10)/10).toString();
+function ruler(len,px,vert){const n=Math.floor(len*10+1e-6),L=len*px;let s='';
+  for(let i=0;i<=n;i++){const d=i*px/10,tl=i%10===0?12:i%5===0?8:4;
+    s+=vert?`<line x1="${24-tl}" x2="24" y1="${d}" y2="${d}"/>`:`<line y1="${24-tl}" y2="24" x1="${d}" x2="${d}"/>`;
+    if(i%10===0&&i)s+=vert?`<text x="2" y="${d+3.5}">${i/10}</text>`:`<text x="${d}" y="9" text-anchor="middle">${i/10}</text>`}
+  s+=vert?`<line x1="24" x2="24" y1="0" y2="${L}"/>`:`<line y1="24" y2="24" x1="0" x2="${L}"/>`;
+  return vert?`<svg width="24" height="${L}" aria-hidden="true">${s}</svg>`:`<svg width="${L}" height="24" aria-hidden="true">${s}</svg>`}
+const TS={a:null,sz:'m',cal:false};
+function drawTS(){const box=$('#tsv'),note=$('#tsn');if(!box)return;
+  const P=pxcm(),p=D.pos[TS.a],long=SZ[TS.sz].cm,r=p[2]/p[3],w=r>=1?long:long*r,h=r>=1?long/r:long;
+  if(TS.cal){box.innerHTML=`<div class="cal"><p style="margin:0">Stand any bank, library or go card upright on the screen. Slide until the dashed box matches its edges.</p><div class="card-o" id="cardo"></div><input type="range" id="calr" min="15" max="120" step="0.5" value="${P.v}" aria-label="Match the box to your card"><button class="btn lime" id="cald"><span>Done</span></button></div>`;
+    const o=$('#cardo'),r2=$('#calr'),fit=()=>{o.style.width=5.398*r2.value+'px';o.style.height=8.56*r2.value+'px'};fit();r2.oninput=fit;
+    $('#cald').onclick=()=>{try{localStorage.setItem('different-pxcm',r2.value)}catch(e){}TS.cal=false;drawTS()};
+    note.innerHTML='Only this number is saved, on this device. Nothing is sent anywhere.';return}
+  box.innerHTML=`<div class="tsg" style="grid-template-columns:24px ${w*P.v}px"><span></span>${ruler(w,P.v,0)}${ruler(h,P.v,1)}${img(TS.a,ST[TS.a]?ST[TS.a].label:'')}</div>`;
+  const im=box.querySelector('img');im.style.width=w*P.v+'px';im.style.height=h*P.v+'px';
+  note.innerHTML=`<b>${f1(w)} cm wide × ${f1(h)} cm high</b><br>${P.cal?'Shown at real size on this screen.':'Shown at about real size.'} <button id="tscal">${P.cal?'Re-check with a card':'Make it exact with a card'}</button>`;
+  $('#tscal').onclick=()=>{TS.cal=true;drawTS()}}
+function sizerHTML(arts){return `<div class="tsv" id="tsv"></div>${arts.length>1?`<div class="tsp" role="tablist" aria-label="Stickers in this pack">${arts.map((a,i)=>`<button role="tab" aria-selected="${i===0}" data-ts="${a}" aria-label="${ST[a]?ST[a].label:a}">${img(a,'')}</button>`).join('')}</div>`:''}<p class="small tsn" id="tsn" aria-live="polite"></p>`}
+function pickerHTML(id){return `<p class="small" style="margin:0"><b>Size</b> (longest side, every sticker in the pack)</p><div class="szp" role="radiogroup" aria-label="Sticker size">${SIZES.map(s=>`<button role="radio" aria-checked="${s.k===TS.sz}" data-sz="${s.k}"><b>${s.name}</b><span>${s.cm} cm · ${money(priceOf(id,s.k))}</span></button>`).join('')}</div>`}
+function wireSizer(id,onSize){dlgBody.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{dlgBody.querySelectorAll('[data-ts]').forEach(x=>x.setAttribute('aria-selected',x===b));TS.a=b.dataset.ts;TS.cal=false;drawTS()});
+  dlgBody.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{TS.sz=b.dataset.sz;dlgBody.querySelectorAll('[data-sz]').forEach(x=>x.setAttribute('aria-checked',x===b));drawTS();onSize()});
+  drawTS();onSize()}
 const demo=[];
 
 /* ---------- motion ---------- */
@@ -752,21 +806,26 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg'),dlgBody=$('#dlgBody');
-function openDlg(h,bg){dlgBody.innerHTML=h;dlg.style.setProperty('--dbg',bg||'#232633');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+function openDlg(h,bg,wide){dlg.classList.toggle('wide',!!wide);dlgBody.innerHTML=h;dlg.style.setProperty('--dbg',bg||'#232633');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
 $('#dlgX').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 function openSticker(a){
   const s=ST[a],c=CK[s.char];
   const duo=D.products.find(p=>p.cat==='duo'&&p.arts.includes(a));
   const packs=D.products.filter(p=>p.arts.length>1&&p.arts.includes(a));
-  openDlg(`<div class="dl"><div class="dv" style="--dbg:${c.t[0]}">${img(a,s.label)}</div><div class="dc"><p class="plate"><span>${c.id}</span>${s.kind==='character'?'Character':'Statement'}</p><h3>${s.label}</h3><p class="tagline" style="margin:0">${s.kind==='character'?c.tag:'From '+c.name+"'s set"}</p><p>Sold in packs only. Get it in the ${duo.name}: ${duo.desc}</p><p class="pr">${money(duo.price)} <small>illustrative</small></p><button class="btn lime" data-add="${duo.id}"><span>Add ${duo.name} to cart</span></button><p class="small">Also in: ${packs.filter(p=>p.id!==duo.id).map(p=>p.name).join(', ')}</p></div></div>`,c.t[0]);
+  TS.a=a;TS.sz='m';TS.cal=false;
+  openDlg(`<div class="dl tz"><div class="dv" style="--dbg:${c.t[0]}">${sizerHTML([a])}</div><div class="dc"><p class="plate"><span>${c.id}</span>${s.kind==='character'?'Character':'Statement'}</p><h3>${s.label}</h3><p class="tagline" style="margin:0">${s.kind==='character'?c.tag:'From '+c.name+"'s set"}</p><p style="margin:0">Sold in packs only. Get it in the ${duo.name}: ${duo.desc}</p>${pickerHTML(duo.id)}<p class="pr" id="dpr"></p><button class="btn lime" id="dadd"><span>Add ${duo.name} to cart</span></button><p class="small">Also in: ${packs.filter(p=>p.id!==duo.id).map(p=>p.name).join(', ')}</p></div></div>`,c.t[0],1);
+  wireSizer(duo.id,()=>{$('#dpr').innerHTML=`${money(priceOf(duo.id,TS.sz))} <small>illustrative</small>`});
+  $('#dadd').onclick=()=>{add(ckey(duo.id,TS.sz),1);dlg.close()};
 }
 function openProduct(id){
-  const p=PROD[id],c=CK[p.chars[0]];
-  openDlg(`<div class="dl"><div class="dv" style="--dbg:${p.chars.length===1?c.t[0]:'#232633'}">${fan(p.arts,p.name)}</div><div class="dc"><p class="plate"><span>${D.cats[p.cat]}</span>${p.arts.length} sticker${p.arts.length>1?'s':''}</p><h3>${p.name}</h3><p>${p.desc}</p><p class="pr">${money(p.price)} <small>illustrative</small></p><div class="qty" aria-label="Quantity"><button id="pqm" aria-label="Fewer">−</button><span id="pq">1</span><button id="pqp" aria-label="More">+</button></div><button class="btn lime" id="padd"><span>Add to cart</span></button><p class="small">Sizes, vinyl finish and print supplier not chosen yet.</p></div></div>`,p.chars.length===1?c.t[0]:'#232633');
+  const p=PROD[id],c=CK[p.chars[0]],bg=p.chars.length===1?c.t[0]:'#232633';
+  TS.a=p.arts[0];TS.sz='m';TS.cal=false;
+  openDlg(`<div class="dl tz"><div class="dv" style="--dbg:${bg}">${sizerHTML(p.arts)}</div><div class="dc"><p class="plate"><span>${D.cats[p.cat]}</span>${p.arts.length} sticker${p.arts.length>1?'s':''}</p><h3>${p.name}</h3><p style="margin:0">${p.desc}</p>${pickerHTML(id)}<p class="pr" id="dpr"></p><div class="qty" aria-label="Quantity"><button id="pqm" aria-label="Fewer">−</button><span id="pq">1</span><button id="pqp" aria-label="More">+</button></div><button class="btn lime" id="padd"><span>Add to cart</span></button><p class="small">Vinyl finish and print supplier not chosen yet. Sizes and prices are illustrative.</p></div></div>`,bg,1);
+  wireSizer(id,()=>{$('#dpr').innerHTML=`${money(priceOf(id,TS.sz))} <small>illustrative</small>`});
   let q=1;const pq=$('#pq');
   $('#pqm').onclick=()=>{q=Math.max(1,q-1);pq.textContent=q};$('#pqp').onclick=()=>{q=Math.min(20,q+1);pq.textContent=q};
-  $('#padd').onclick=()=>{add(id,q);dlg.close()};
+  $('#padd').onclick=()=>{add(ckey(id,TS.sz),q);dlg.close()};
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]');if(a){add(a.dataset.add,1);if(dlg.open&&dlg.contains(a))dlg.close();return}
@@ -789,14 +848,14 @@ renderChips();
 
 /* ---------- cart ---------- */
 const drawer=$('#drawer'),scrim=$('#scrim');let step='cart';
-function add(id,q){S.items[id]=(S.items[id]||0)+q;save();step='cart';renderCart();openCart();const cb=$('#cartBtn');cb.animate&&motion&&cb.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-8deg)'},{transform:'scale(1)'}],{duration:400})}
+function add(id,q){if(!String(id).includes('@'))id=ckey(id,'m');S.items[id]=(S.items[id]||0)+q;save();step='cart';renderCart();openCart();const cb=$('#cartBtn');cb.animate&&motion&&cb.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-8deg)'},{transform:'scale(1)'}],{duration:400})}
 function openCart(){drawer.classList.add('on');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');$('#closeCart').focus()}
 function closeCart(){drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true')}
 $('#cartBtn').addEventListener('click',()=>{renderCart();openCart()});$('#closeCart').addEventListener('click',closeCart);scrim.addEventListener('click',closeCart);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
-function totals(){const sub=Object.entries(S.items).reduce((t,[id,q])=>t+(PROD[id]?PROD[id].price*q:0),0);const ship=sub===0?0:sub>=40?0:4.95;const elig=S.gst?sub/1.1:sub;const don=Math.round(elig*S.rate)/100;return{sub,ship,elig,don,total:sub+ship}}
+function totals(){const sub=Object.entries(S.items).reduce((t,[k,q])=>{const {id,sz}=cparse(k);return t+(PROD[id]?priceOf(id,sz)*q:0)},0);const ship=sub===0?0:sub>=40?0:4.95;const elig=S.gst?sub/1.1:sub;const don=Math.round(elig*S.rate)/100;return{sub,ship,elig,don,total:sub+ship}}
 function renderCart(){
-  Object.keys(S.items).forEach(k=>{if(!PROD[k]||S.items[k]<1)delete S.items[k]});
+  Object.keys(S.items).forEach(k=>{if(!PROD[cparse(k).id]||S.items[k]<1)delete S.items[k]});
   const n=Object.values(S.items).reduce((a,b)=>a+b,0);$('#cartCount').textContent=n;
   const T=totals(),body=$('#dBody'),foot=$('#dFoot');
   if(step==='done')return;
@@ -804,7 +863,7 @@ function renderCart(){
   const sumHTML=`<div class="sum"><span>Subtotal</span><span>${money(T.sub)}</span><span>Shipping <small class="small">(illustrative, free over A$40)</small></span><span>${T.ship?money(T.ship):'Free'}</span><span class="tot">Total</span><span class="tot">${money(T.total)}</span></div>`;
   if(step==='cart'){
     $('#dTitle').textContent='Your cart';
-    body.innerHTML=Object.entries(S.items).map(([id,q])=>{const p=PROD[id];return `<div class="line"><div class="lt">${img(p.arts[0],'')}</div><div><h4>${p.name}</h4><div class="qty"><button data-q="${id}" data-d="-1" aria-label="One fewer ${p.name}">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="One more ${p.name}">+</button><button class="rm" data-rm="${id}">Remove</button></div></div><b>${money(p.price*q)}</b></div>`}).join('');
+    body.innerHTML=Object.entries(S.items).map(([id,q])=>{const k=cparse(id),p=PROD[k.id],z=SZ[k.sz];return `<div class="line"><div class="lt">${img(p.arts[0],'')}</div><div><h4>${p.name}</h4><p class="small" style="margin:0 0 4px">${z.name}, ${z.cm} cm</p><div class="qty"><button data-q="${id}" data-d="-1" aria-label="One fewer ${p.name}">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="One more ${p.name}">+</button><button class="rm" data-rm="${id}">Remove</button></div></div><b>${money(priceOf(k.id,k.sz)*q)}</b></div>`}).join('');
     foot.innerHTML=sumHTML+`<p class="give">This order would send <b>${money(T.don)}</b> to the charity you choose next. That's ${S.rate}% of eligible sales, paid by us, not added to your total.</p><button class="btn lime" id="toImpact" style="width:100%;justify-content:center;margin-top:12px"><span>Checkout</span></button>`;
     $('#toImpact').onclick=()=>{step='impact';renderCart()};
   }else if(step==='impact'){
