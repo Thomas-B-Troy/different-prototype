@@ -231,6 +231,30 @@ input[type=range]{accent-color:var(--lime);width:min(220px,50vw);height:44px}
 .parents{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--mid);color:var(--off);border-radius:24px;padding:20px 22px}
 .parents p{margin:0;flex:1 1 320px}
 .parents .btn{background:var(--lime);color:var(--mid)}
+/* builder */
+.vbox.wide{margin-top:16px}
+.nqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.nq{border-radius:18px;padding:14px;background:#ffffff0d;border-top:6px solid var(--c)}
+.nqh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.nqh h4{margin:0;font-size:16px}
+.nq .sport input:checked+span{background:var(--c);color:var(--k);border-color:var(--c)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.bopts h4{margin:14px 0 6px;font-size:15px}
+.bopts h4:first-child{margin-top:0}
+.swatch span{width:44px;padding:0;justify-content:center}
+.swatch span i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #ffffff60}
+.bcard{position:sticky;top:90px;border-radius:24px;overflow:hidden;background:var(--bc,#8555E8);color:var(--bk,#191B24);box-shadow:0 0 0 6px #fff,8px 8px 0 6px var(--lime)}
+.bart{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:16px;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff22 18px 36px)}
+.bart b{font:400 clamp(30px,5vw,52px)/1 var(--tag)}
+.bart small{display:block;font-weight:700;margin-top:8px;font-size:13px}
+.bplate{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--mid);color:var(--off);padding:12px 16px}
+.bplate b{font:700 italic 24px var(--ui);text-transform:uppercase}
+.bplate span{color:var(--lime);font-weight:700;font-size:14px}
+.bstats{padding:14px 16px;display:grid;gap:4px;font-weight:700}
+.bstats q{font:400 22px/1.1 var(--tag);quotes:none;margin-top:6px}
+.bact{padding:0 16px 16px;display:flex;flex-wrap:wrap;gap:10px}
+.bact .btn{background:var(--mid);color:var(--off)}
+@media(max-width:760px){.bgrid{grid-template-columns:1fr}.bcard{position:static}}
 /* impact */
 #impact{background:var(--vio);color:#fff}
 #impact .head h2 i{color:var(--lime)}
@@ -595,11 +619,22 @@ dialog::backdrop{background:#000b}
       <div class="vbox">
         <h3>Pick the next statements</h3><p>Choose up to three messages you'd stick on your stuff. The most popular become Series 02 designs.</p>
         <div class="mchips" id="mchips"><button class="mchip" aria-pressed="false" data-m="pixel:Social battery: 1%" style="--c:#FF7947">Social battery: 1%<small>Pixel</small></button><button class="mchip" aria-pressed="false" data-m="pixel:Mentally buffering" style="--c:#FF7947">Mentally buffering<small>Pixel</small></button><button class="mchip" aria-pressed="false" data-m="boo:It&#x27;s okay to need space" style="--c:#7448DA">It&#x27;s okay to need space<small>Boo</small></button><button class="mchip" aria-pressed="false" data-m="boo:The world is a little loud" style="--c:#7448DA">The world is a little loud<small>Boo</small></button><button class="mchip" aria-pressed="false" data-m="glitch:Still in beta" style="--c:#00C9DF">Still in beta<small>Glitch</small></button><button class="mchip" aria-pressed="false" data-m="glitch:Overthinking.exe" style="--c:#00C9DF">Overthinking.exe<small>Glitch</small></button><button class="mchip" aria-pressed="false" data-m="chaosa:Beautifully unfinished" style="--c:#FFD83D">Beautifully unfinished<small>Nova</small></button><button class="mchip" aria-pressed="false" data-m="chaosa:Messy is magic" style="--c:#FFD83D">Messy is magic<small>Nova</small></button><button class="mchip" aria-pressed="false" data-m="chaosb:Normal is overrated" style="--c:#F44D9E">Normal is overrated<small>Riot</small></button><button class="mchip" aria-pressed="false" data-m="chaosb:Colour outside the lines" style="--c:#F44D9E">Colour outside the lines<small>Riot</small></button><button class="mchip" aria-pressed="false" data-m="shred:Keep rolling" style="--c:#A8EF00">Keep rolling<small>Shred</small></button><button class="mchip" aria-pressed="false" data-m="shred:Fall. Get up. Repeat" style="--c:#A8EF00">Fall. Get up. Repeat<small>Shred</small></button></div>
-        <h3 style="margin-top:20px">Where should Shred ride next?</h3>
-        <div class="sports" role="radiogroup" aria-label="Shred's next sport"><label class="sport"><input type="radio" name="sport" value="Surfing"><span>Surfing</span></label><label class="sport"><input type="radio" name="sport" value="Snowboarding"><span>Snowboarding</span></label><label class="sport"><input type="radio" name="sport" value="BMX"><span>BMX</span></label><label class="sport"><input type="radio" name="sport" value="Mountain biking"><span>Mountain biking</span></label></div>
         <div class="vres" id="vres">No votes yet. Your picks are saved on this device only. Voting is anonymous: no name, email or account, ever.</div>
       </div>
     </div>
+    <div class="vbox wide" id="whatsnext">
+      <h3>What's next for the crew?</h3><p>Pick one for each character. The favourites shape their Series 02 stickers.</p>
+      <div class="nqs"><div class="nq" data-c="pixel" style="--c:#FF7947;--k:#191B24"><div class="nqh"><span class="rth"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="" loading=lazy decoding="async"></span><h4>What should Pixel do next?</h4></div><div class="sports" role="radiogroup" aria-label="What should Pixel do next?"><label class="sport"><input type="radio" name="nq-pixel" value="Stream a game"><span>Stream a game</span></label><label class="sport"><input type="radio" name="nq-pixel" value="Make some beats"><span>Make some beats</span></label><label class="sport"><input type="radio" name="nq-pixel" value="Build a PC"><span>Build a PC</span></label><label class="sport"><input type="radio" name="nq-pixel" value="Log off for a hike"><span>Log off for a hike</span></label></div></div><div class="nq" data-c="boo" style="--c:#7448DA;--k:#FFFFFF"><div class="nqh"><span class="rth"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><h4>Where does Boo go to recharge?</h4></div><div class="sports" role="radiogroup" aria-label="Where does Boo go to recharge?"><label class="sport"><input type="radio" name="nq-boo" value="Blanket fort"><span>Blanket fort</span></label><label class="sport"><input type="radio" name="nq-boo" value="Stargazing"><span>Stargazing</span></label><label class="sport"><input type="radio" name="nq-boo" value="Headphones and a playlist"><span>Headphones and a playlist</span></label><label class="sport"><input type="radio" name="nq-boo" value="Rainy day nap"><span>Rainy day nap</span></label></div></div><div class="nq" data-c="glitch" style="--c:#00C9DF;--k:#191B24"><div class="nqh"><span class="rth"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="" loading=lazy decoding="async"></span><h4>What should Glitch build next?</h4></div><div class="sports" role="radiogroup" aria-label="What should Glitch build next?"><label class="sport"><input type="radio" name="nq-glitch" value="A robot pet"><span>A robot pet</span></label><label class="sport"><input type="radio" name="nq-glitch" value="A video game"><span>A video game</span></label><label class="sport"><input type="radio" name="nq-glitch" value="A skateboard fix"><span>A skateboard fix</span></label><label class="sport"><input type="radio" name="nq-glitch" value="A science fair project"><span>A science fair project</span></label></div></div><div class="nq" data-c="chaosa" style="--c:#FFD83D;--k:#191B24"><div class="nqh"><span class="rth"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="" loading=lazy decoding="async"></span><h4>What should Nova create next?</h4></div><div class="sports" role="radiogroup" aria-label="What should Nova create next?"><label class="sport"><input type="radio" name="nq-chaosa" value="A giant mural"><span>A giant mural</span></label><label class="sport"><input type="radio" name="nq-chaosa" value="Their own music"><span>Their own music</span></label><label class="sport"><input type="radio" name="nq-chaosa" value="Clothes design"><span>Clothes design</span></label><label class="sport"><input type="radio" name="nq-chaosa" value="A trip through space"><span>A trip through space</span></label></div></div><div class="nq" data-c="chaosb" style="--c:#F44D9E;--k:#191B24"><div class="nqh"><span class="rth"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" loading=lazy decoding="async"></span><h4>Where should Riot cause chaos next?</h4></div><div class="sports" role="radiogroup" aria-label="Where should Riot cause chaos next?"><label class="sport"><input type="radio" name="nq-chaosb" value="Street art wall"><span>Street art wall</span></label><label class="sport"><input type="radio" name="nq-chaosb" value="Dance battle"><span>Dance battle</span></label><label class="sport"><input type="radio" name="nq-chaosb" value="Skate park"><span>Skate park</span></label><label class="sport"><input type="radio" name="nq-chaosb" value="A brand-new sport"><span>A brand-new sport</span></label></div></div><div class="nq" data-c="shred" style="--c:#A8EF00;--k:#10121C"><div class="nqh"><span class="rth"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="" loading=lazy decoding="async"></span><h4>Where should Shred ride next?</h4></div><div class="sports" role="radiogroup" aria-label="Where should Shred ride next?"><label class="sport"><input type="radio" name="nq-shred" value="Surfing"><span>Surfing</span></label><label class="sport"><input type="radio" name="nq-shred" value="Snowboarding"><span>Snowboarding</span></label><label class="sport"><input type="radio" name="nq-shred" value="BMX"><span>BMX</span></label><label class="sport"><input type="radio" name="nq-shred" value="Mountain biking"><span>Mountain biking</span></label></div></div></div>
+    </div>
+    <div class="vbox wide builder" id="create">
+      <h3>Create a new character</h3>
+      <p>Mix and match to invent someone for a future drop. Just tap, no typing needed, and nothing leaves your device. The most popular combos inspire new characters, drawn by our artists.</p>
+      <div class="bgrid">
+        <div class="bopts" id="bopts"></div>
+        <div class="bcard" id="bcard" aria-live="polite"></div>
+      </div>
+    </div>
+
     <div class="parents"><p><b>Parents and guardians only:</b> want a heads-up when Series 02 drops? In the live store this would be an email sign-up for parents and guardians, and nobody under 16 can sign up or create an account. This demo doesn't collect anything.</p><button class="btn" id="notify"><span>Remind me (demo)</span></button></div>
   </div>
 </section>
@@ -652,7 +687,7 @@ dialog::backdrop{background:#000b}
 </section>
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.5 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.6 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
@@ -854,19 +889,43 @@ const saveV=()=>{try{localStorage.setItem('different-votes-v1',JSON.stringify(V)
 function renderVotes(){
   $$('.rrow').forEach(r=>{const v=V.rate[r.dataset.c]||0;r.querySelectorAll('.stars button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=v);b.setAttribute('aria-checked',String(+b.dataset.v===v))})});
   $$('.mchip').forEach(b=>b.setAttribute('aria-pressed',String(V.msgs.includes(b.dataset.m))));
-  $$('input[name=sport]').forEach(i=>{i.checked=i.value===V.sport});
+  V.next=V.next||{};$$('.nq').forEach(q=>q.querySelectorAll('input').forEach(i=>{i.checked=V.next[q.dataset.c]===i.value}));
   const rated=Object.entries(V.rate).filter(([k,v])=>v).sort((a,b)=>b[1]-a[1]);
   const parts=[];
   if(rated.length)parts.push('Your top rated: <b>'+CK[rated[0][0]].name+'</b>');
   if(V.msgs.length)parts.push('Your statements: <b>'+V.msgs.map(m=>m.split(':').slice(1).join(':')).join(', ')+'</b>');
-  if(V.sport)parts.push('Shred goes <b>'+V.sport.toLowerCase()+'</b>');
+  const nx=Object.entries(V.next||{}).filter(([k,v])=>v);if(nx.length)parts.push('What\'s next: <b>'+nx.map(([k,v])=>CK[k].name+': '+v).join(', ')+'</b>');
   $('#vres').innerHTML=parts.length?parts.join('<br>')+'<br><span class="small">Saved on this device only. In the live store, everyone\'s votes would be counted together, anonymously.</span>':'No votes yet. Your picks are saved on this device only.';
 }
 $$('.rrow').forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=+b.dataset.v;V.rate[r.dataset.c]=V.rate[r.dataset.c]===v?0:v;saveV();renderVotes()}));
 $('#mchips').addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;const m=b.dataset.m,i=V.msgs.indexOf(m);if(i>=0)V.msgs.splice(i,1);else{if(V.msgs.length>=3)V.msgs.shift();V.msgs.push(m)}saveV();renderVotes()});
-$$('input[name=sport]').forEach(i=>i.addEventListener('change',()=>{V.sport=i.value;saveV();renderVotes()}));
+$$('.nq').forEach(q=>q.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{V.next=V.next||{};V.next[q.dataset.c]=i.value;saveV();renderVotes()})));
 $('#notify').addEventListener('click',()=>{$('#notify').firstElementChild.textContent='Demo only, nothing saved'});
 renderVotes();
+
+/* ---------- create-a-character (pick only, stored on device) ---------- */
+const BO={
+  name:['Comet','Echo','Mochi','Blaze','Pebble','Zip'],
+  creature:['Axolotl','Fox','Octopus','Dragon','Frog','Alien'],
+  vibe:['Chill','Hyper','Clever','Brave','Funny','Dreamy'],
+  thing:['Surfing','Gaming','Drawing','Music','Coding','Footy'],
+  colour:[['Electric violet','#8555E8','#F4F1E8'],['Digital cyan','#00C9DF','#191B24'],['Acid lime','#D0F53B','#191B24'],['Burnt orange','#FF7947','#191B24'],['Chaos pink','#F44D9E','#191B24'],['Off-white','#F4F1E8','#191B24']],
+  says:['Different by design','Pause is allowed','Normal is overrated','One more try','Create your own world','Be your own player']
+};
+const BL={name:'Name',creature:'What are they?',vibe:'Their vibe',thing:'They love',colour:'Main colour',says:'Their statement'};
+const B=Object.assign({name:'Comet',creature:'Axolotl',vibe:'Chill',thing:'Surfing',colour:'Digital cyan',says:'Pause is allowed'},(V.build||{}));
+function renderBuild(){
+  $('#bopts').innerHTML=Object.keys(BO).map(k=>`<h4>${BL[k]}</h4><div class="sports" role="radiogroup" aria-label="${BL[k]}">`+BO[k].map(o=>{const v=Array.isArray(o)?o[0]:o;return `<label class="sport${k==='colour'?' swatch':''}"><input type="radio" name="b-${k}" value="${v}" ${B[k]===v?'checked':''}><span${k==='colour'?` title="${v}" aria-label="${v}"`:''}>${k==='colour'?`<i style="--c:${o[1]}"></i>`:v}</span></label>`}).join('')+'</div>').join('');
+  const col=BO.colour.find(c=>c[0]===B.colour)||BO.colour[0];
+  const card=$('#bcard');card.style.setProperty('--bc',col[1]);card.style.setProperty('--bk',col[2]);
+  card.innerHTML=`<div class="bart"><div><b>${B.vibe} ${B.creature}</b><small>Concept only. Artwork would be drawn by our artists.</small></div></div><div class="bplate"><b>${B.name}</b><span>Your idea</span></div><div class="bstats"><span>Loves ${B.thing.toLowerCase()}</span><q>${B.says}.</q></div><div class="bact"><button class="btn" id="bsave"><span>${V.built?'Idea saved on this device':'Send in my idea (demo)'}</span></button><button class="btn ghost" id="brand"><span>Surprise me</span></button></div>`;
+}
+$('#bopts').addEventListener('change',e=>{const i=e.target;if(!i.name||!i.name.startsWith('b-'))return;B[i.name.slice(2)]=i.value;V.build=B;V.built=false;saveV();renderBuild()});
+$('#bcard').addEventListener('click',e=>{
+  if(e.target.closest('#brand')){Object.keys(BO).forEach(k=>{const o=BO[k][Math.floor(Math.random()*BO[k].length)];B[k]=Array.isArray(o)?o[0]:o});V.build=B;V.built=false;saveV();renderBuild()}
+  if(e.target.closest('#bsave')){V.build=B;V.built=true;saveV();renderBuild()}
+});
+renderBuild();
 
 setMotion(motion);paint(0);renderCart();renderImpact();
 }
