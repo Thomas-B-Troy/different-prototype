@@ -618,8 +618,7 @@ dialog::backdrop{background:#000b}
         <div class="formula">Eligible sales = product sales after discounts and refunds, <b>excluding shipping</b> and GST where the business is registered.<br>Donation = eligible sales × <b id="rateTxt">5%</b>, recorded per order and adjusted for refunds.</div>
         <div class="ctl">
           <label for="exAmt">Try an order of A$ <input type="number" id="exAmt" min="0" step="0.05" value="34.95"></label>
-          <label for="rate">Donation rate <input type="range" id="rate" min="1" max="10" step="0.5" value="5"> <span id="rateVal">5%</span></label>
-          <label for="gst"><input type="checkbox" id="gst" class="toggle"> Business registered for GST (prices include 10% GST)</label>
+          <p style="margin:0">Donation rate: <b>5%</b> of eligible sales, set by the business.</p>
           <p style="margin:0">Eligible <b id="exElig">A$34.95</b> → donation <b id="exDon" style="color:var(--lime)">A$1.75</b></p>
         </div>
       </div>
@@ -653,7 +652,7 @@ dialog::backdrop{background:#000b}
 </section>
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.4 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.5 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
@@ -680,6 +679,7 @@ const fan=(arts,alt)=>{const n=Math.min(arts.length,6);return `<div class="fan n
 /* ---------- storage ---------- */
 let S={items:{},rate:5,gst:false,charity:'beyondblue'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('different-proto-v1')||'{}'))}catch(e){}
+S.rate=5;S.gst=false; /* fixed business settings, not visitor controls */
 const save=()=>{try{localStorage.setItem('different-proto-v1',JSON.stringify(S))}catch(e){}};
 const demo=[];
 
@@ -828,9 +828,9 @@ function renderCart(){
 $('#dBody').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){S.items[q.dataset.q]=Math.min(99,(S.items[q.dataset.q]||0)+ +q.dataset.d);save();renderCart()}const r=e.target.closest('[data-rm]');if(r){delete S.items[r.dataset.rm];save();renderCart()}});
 
 /* ---------- impact ---------- */
-const rate=$('#rate'),gst=$('#gst'),exAmt=$('#exAmt');rate.value=S.rate;gst.checked=S.gst;
+const exAmt=$('#exAmt');
 function renderImpact(){
-  $('#rateVal').textContent=S.rate+'%';$('#rateTxt').textContent=S.rate+'%';
+  $('#rateTxt').textContent=S.rate+'%';
   const a=Math.max(0,+exAmt.value||0),el=S.gst?a/1.1:a;$('#exElig').textContent=money(el);$('#exDon').textContent=money(Math.round(el*S.rate)/100);
   const tot=demo.reduce((t,d)=>t+d.don,0);$('#demoAcc').textContent=money(tot);
   const by={beyondblue:0,lifeline:0,blackdog:0,headspace:0};
@@ -839,8 +839,6 @@ function renderImpact(){
   $('#bars').innerHTML=Object.entries(by).map(([k,v])=>`<div class="bar"><span>${CHAR[k]}</span><span class="tk"><i style="width:${v/mx*100}%"></i></span><span>${money(v)}</span></div>`).join('');
   if(demo.length)$('#ledger tbody').innerHTML=demo.map(d=>`<tr><td>${d.id}</td><td>${CHAR[d.charity]}</td><td>${money(d.don)}</td></tr>`).join('');
 }
-rate.addEventListener('input',()=>{S.rate=+rate.value;save();renderImpact();renderCart()});
-gst.addEventListener('change',()=>{S.gst=gst.checked;save();renderImpact();renderCart()});
 exAmt.addEventListener('input',renderImpact);
 
 
