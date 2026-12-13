@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DIFFERENT. Series 01 prototype</title>
+<meta name="claude:search" content="An interactive prototype website for a youth sticker brand's first collectible series, with six characters and six statement stickers. Visitors switch characters in a colour-changing hero, explode the sticker sheet, meet the crew, shop a demo catalogue with a cart, and pick a charity for a demonstration donation. Dark streetwear and gaming look with neon colour fields, like a collectible drop site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#191B24}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#F4F1E8}
+@property --a1{syntax:'<color>';inherits:true;initial-value:#D0F53B}
+@property --a2{syntax:'<color>';inherits:true;initial-value:#F44D9E}
+:root{color-scheme:dark;--mid:#191B24;--off:#F4F1E8;--vio:#8555E8;--cy:#00C9DF;--lime:#D0F53B;--or:#FF7947;--pk:#F44D9E;--ye:#FFE000;
+--disp:'Anton',Impact,'Arial Narrow Bold',sans-serif;--ui:'Chakra Petch',system-ui,sans-serif;--tag:'Permanent Marker','Comic Sans MS',cursive}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--mid);color:var(--off);font:500 16px/1.55 var(--ui);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(48px,7vw,104px)}
+.grid-bg{background-image:linear-gradient(color-mix(in srgb,var(--off) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--off) 7%,transparent) 1px,transparent 1px);background-size:40px 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--mid);color:var(--off);font:700 16px var(--ui);text-decoration:none;transform:skew(-8deg);box-shadow:4px 4px 0 var(--a2,var(--pk));transition:transform .15s,box-shadow .15s}
+.btn>*{transform:skew(8deg)}
+.btn:hover{transform:skew(-8deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--a2,var(--pk))}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.lime{background:var(--lime);color:var(--mid);box-shadow:4px 4px 0 var(--pk)}
+.ribbon{background:var(--lime);color:var(--mid);font-size:13px;font-weight:700;text-align:center;padding:6px 16px}
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--mid) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font:400 30px/1 var(--disp);text-decoration:none;letter-spacing:.02em;transform:skew(-8deg)}
+.logo b{color:var(--lime);font-weight:400}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;padding:10px 12px;text-decoration:none;font-weight:700;border-radius:8px}
+.links a:hover{background:#ffffff14}
+.tools{display:flex;gap:8px;align-items:center}
+.icon-btn{min-width:44px;height:44px;border-radius:12px;border:2px solid #ffffff2a;background:transparent;display:inline-grid;place-items:center;padding:0 10px;font-weight:700;font-size:14px}
+.cartbtn{background:var(--lime);color:var(--mid);border-color:var(--lime);gap:6px;display:inline-flex;align-items:center}
+.cartbtn svg{width:20px;height:20px}
+#cartCount{min-width:22px;height:22px;border-radius:11px;background:var(--mid);color:var(--lime);display:inline-grid;place-items:center;font-size:13px}
+@media(max-width:860px){.links{position:absolute;left:0;right:0;top:64px;background:var(--mid);padding:4px 12px;border-bottom:1px solid #ffffff14;margin:0}.nav{height:64px}header.top{margin-bottom:0}body{--navh:110px}html{scroll-padding-top:116px}}
+@media(max-width:860px){header.top{padding-bottom:46px}}
+/* hero */
+.hero{--bg:#191B24;--ink:#F4F1E8;--a1:#D0F53B;--a2:#F44D9E;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;transition:--bg .7s,--ink .7s,--a1 .7s,--a2 .7s;isolation:isolate}
+.hero .grid-bg{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78vh,760px);padding-block:40px 24px}
+.copy .kick{display:inline-flex;gap:10px;align-items:center;font:700 15px var(--ui);background:var(--ink);color:var(--bg);padding:6px 14px 6px 10px;transform:skew(-12deg);clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.copy .kick b{background:var(--a1);color:#191B24;padding:2px 8px}
+.copy h1{font-size:clamp(56px,10.5vw,148px);margin:18px 0 14px;text-wrap:balance}
+.copy h1 .u{display:inline-block;position:relative}
+.copy h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.12em;background:var(--a2);border-radius:99px;transform:skew(-20deg) rotate(-1.5deg);z-index:-1}
+.copy p.sub{font-size:clamp(17px,1.6vw,21px);max-width:34ch;margin:0 0 26px;font-weight:700}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .btn{background:var(--ink);color:var(--bg)}
+.hero .btn.ghost{background:transparent;color:var(--ink)}
+.stage{position:relative;aspect-ratio:1/1;max-height:640px;width:100%;display:grid;place-items:center}
+.giant{position:absolute;inset:auto -10% 6% -10%;font:400 clamp(90px,19vw,260px)/.8 var(--disp);text-align:center;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 35%,transparent);text-transform:uppercase;white-space:nowrap;z-index:-1;pointer-events:none}
+.solo{position:relative;width:82%;height:82%;display:grid;place-items:center}
+.solo .hero-img{max-height:100%;width:auto;max-width:100%;filter:drop-shadow(0 22px 0 rgba(0,0,0,.22))}
+.solo .st-img{position:absolute;width:44%;right:-6%;bottom:2%;transform:rotate(-8deg);filter:drop-shadow(0 12px 0 rgba(0,0,0,.2))}
+.cluster{position:relative;width:100%;height:100%}
+.cl{position:absolute;width:38%}
+.cl img{filter:drop-shadow(0 14px 0 rgba(0,0,0,.25))}
+.cl.c0{left:0;top:2%;width:30%;--r:-6deg}.cl.c1{left:33%;top:0;width:31%;--r:4deg}.cl.c2{right:0;top:6%;width:34%;--r:7deg}
+.cl.c3{left:2%;top:46%;width:32%;--r:5deg}.cl.c4{left:34%;top:50%;width:38%;--r:-4deg}.cl.c5{right:-4%;top:52%;width:36%;--r:-8deg}
+.cl{transform:rotate(var(--r))}
+.deco{position:absolute;pointer-events:none;z-index:-1}
+.bolt{width:clamp(40px,6vw,80px);fill:var(--a1);stroke:#191B24;stroke-width:3}
+.bolt.b1{left:46%;top:10%;transform:rotate(14deg)}.bolt.b2{right:3%;bottom:18%;transform:rotate(-18deg);fill:var(--a2)}
+.checker{right:0;top:0;width:min(30vw,260px);height:56px;background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/28px 28px;opacity:.16}
+.px{width:14px;height:14px;background:var(--a1)}
+.px.p1{left:8%;top:72%}.px.p2{left:52%;top:84%;background:var(--a2)}.px.p3{right:12%;top:12%;width:10px;height:10px}.px.p4{left:40%;top:30%;background:var(--a2);width:8px;height:8px}
+.spark{width:28px;fill:var(--ink);opacity:.7}.spark.s1{left:4%;top:12%}.spark.s2{right:42%;bottom:10%;width:20px}
+.picker{display:flex;align-items:center;gap:12px;padding-bottom:28px;flex-wrap:wrap}
+.arrow{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 4px;scrollbar-width:none}
+.th{flex:none;width:58px;height:58px;border-radius:16px;border:3px solid color-mix(in srgb,var(--ink) 30%,transparent);background:color-mix(in srgb,var(--ink) 10%,transparent);padding:4px;display:grid;place-items:center;transition:transform .2s,border-color .2s}
+.th img{max-height:100%;width:auto}
+.th[aria-current=true]{border-color:var(--ink);background:var(--ink);transform:translateY(-4px) rotate(-4deg)}
+.crewdot{font:400 26px var(--disp)}
+.th[aria-current=true] .crewdot{color:var(--bg)}
+.pname{font:700 15px var(--ui);margin-left:auto}
+.swap .copy>*,.swap .stage{opacity:0;transform:translateY(16px)}
+.copy>*,.stage{transition:opacity .28s,transform .28s}
+/* float animations */
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 2.5deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-16px)}}
+@keyframes pop{0%{transform:scale(.6) rotate(-10deg);opacity:0}70%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:none}}
+.motion .solo .hero-img,.motion .cl,.motion .mate .float{animation:bob 4.5s ease-in-out infinite}
+.motion .cl.c1{animation-delay:-1s}.motion .cl.c2{animation-delay:-2s}.motion .cl.c3{animation-delay:-3s}.motion .cl.c4{animation-delay:-1.6s}.motion .cl.c5{animation-delay:-2.6s}
+.motion .solo .st-img{animation:bob 3.6s ease-in-out infinite reverse;--r:-8deg}
+.motion .px,.motion .spark{animation:drift 5s ease-in-out infinite}
+.motion .spark.s2{animation-duration:7s}
+.motion .enter .hero-img{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both,bob 4.5s ease-in-out .55s infinite}
+.parallax{transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*14px));transition:transform .2s}
+/* marquee */
+.marq{background:var(--mid);border-block:3px solid var(--lime);overflow:hidden;white-space:nowrap;padding:12px 0}
+.marq .tr{display:inline-flex;align-items:center;gap:28px;padding-right:28px}
+.marq span{font:400 clamp(22px,3vw,34px)/1 var(--disp);text-transform:uppercase}
+.marq span:nth-child(4n+1){color:var(--lime)}.marq span:nth-child(4n+3){color:var(--cy)}
+.marq svg{width:22px;fill:var(--pk);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.motion .marq .tr{animation:mq 38s linear infinite}
+/* section heads */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(24px,4vw,44px)}
+.head h2{font-size:clamp(40px,6.5vw,88px)}
+.head h2 i{font-style:normal;color:var(--lime)}
+.head p{max-width:44ch;margin:0;font-size:17px}
+/* exploded sheet */
+#series{position:relative;overflow:clip}
+.pin{position:relative}
+.pinned .pin{height:230vh}
+.pinned .sticky{position:sticky;top:72px;height:calc(100vh - 80px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.pinned .sheetctl{justify-content:flex-start}
+.sidecol{position:relative;z-index:6}
+.sheetctl{margin-bottom:8px}
+.sheetbox{display:grid;place-items:center;min-height:0;padding:12px 0;height:100%}
+.sheet{position:relative;aspect-ratio:1199/1312;width:min(100%,640px);border-radius:22px;background:#12141c;box-shadow:inset 0 0 0 2px #ffffff12;--p:0}
+.pinned .sheet{height:100%;width:auto;max-width:100%}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:6% 5.5%;opacity:calc(1 - var(--p))}
+.sheet .title{position:absolute;left:0;right:0;top:2.5%;text-align:center;font:400 clamp(13px,2.4vw,26px)/1 var(--disp);opacity:calc(1 - var(--p)*1.4);text-transform:uppercase}
+.sheet .title b{color:var(--lime);font-weight:400}
+.sk{position:absolute;padding:0;border:0;background:none;transform:translate(calc(var(--ex,0px)*var(--p)),calc(var(--ey,0px)*var(--p))) rotate(calc(var(--er,0deg)*var(--p))) scale(calc(1 + var(--p)*.06));transition:filter .2s;z-index:1}
+.sk img{width:100%;transition:transform .2s}
+.sk:hover,.sk:focus-visible{z-index:5}
+.sk:hover img,.sk:focus-visible img{transform:scale(1.08) rotate(-3deg)}
+.sk em{position:absolute;left:50%;bottom:-4px;transform:translate(-50%,100%);font:700 13px var(--ui);font-style:normal;white-space:nowrap;background:var(--off);color:var(--mid);padding:2px 8px;border-radius:6px;opacity:calc((var(--p) - .6)*2.5);pointer-events:none}
+.sheetctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center}
+.sheetctl label{display:flex;align-items:center;gap:10px;font-weight:700}
+input[type=range]{accent-color:var(--lime);width:min(220px,50vw);height:44px}
+/* crew */
+.mate{--bg:#000;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(48px,7vw,96px) max(16px,5vw);position:relative;overflow:hidden}
+.mate.flip .mate-art{order:2}
+.mate-art{position:relative;display:grid;place-items:center;min-height:clamp(300px,42vw,520px)}
+.mate .bigname{position:absolute;inset:auto -20% 8%;text-align:center;font:400 clamp(90px,17vw,230px)/.8 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 30%,transparent);white-space:nowrap}
+.mate .float{position:relative;width:min(78%,440px);--r:-3deg}
+.mate .float img{width:100%;filter:drop-shadow(0 18px 0 rgba(0,0,0,.22))}
+.mate .float.s2{position:absolute;width:min(40%,230px);right:2%;bottom:0;--r:6deg;animation-delay:-1.5s}
+.mate-copy h3{font-size:clamp(56px,8vw,112px)}
+.plate{display:inline-flex;gap:10px;align-items:center;font:700 14px var(--ui);margin:0 0 8px;background:#191B24;color:#F4F1E8;padding:6px 14px;transform:skew(-14deg);border-left:8px solid var(--a1)}
+.plate span{color:var(--a1)}
+.was{font-size:13px;font-weight:700;margin:6px 0 0;opacity:.85}
+.tagline{font:400 clamp(22px,2.6vw,30px)/1.15 var(--tag);margin:10px 0 12px}
+.mate-copy>p{max-width:52ch}
+.mate-copy h4{margin:22px 0 8px;font-size:15px}
+.mate-copy h4 small{font-weight:500;opacity:.8}
+.bank{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+.bank li{border:2px dashed currentColor;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:0 0 22px;font-size:13px;font-weight:700}
+.sw li{display:flex;align-items:center;gap:6px}
+.sw span{width:20px;height:20px;border-radius:6px;background:var(--c);box-shadow:0 0 0 2px currentColor}
+.mate .btn{background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--a2)}
+.mate .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px currentColor}
+.rv{transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.motion.js .rv:not(.in){opacity:0;transform:translateY(50px) rotate(-1.5deg)}
+.motion.js .mate.flip .rv:not(.in){transform:translateY(50px) rotate(1.5deg)}
+/* collections */
+.colls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.coll{position:relative;text-align:left;border:0;border-radius:24px;padding:20px;background:#232633;display:flex;flex-direction:column;gap:4px;min-height:340px;transition:transform .2s,background .2s}
+.coll:nth-child(1){background:var(--or);color:var(--mid)}.coll:nth-child(2){background:var(--cy);color:var(--mid)}.coll:nth-child(3){background:var(--pk);color:var(--mid)}.coll:nth-child(4){background:var(--lime);color:var(--mid)}
+.coll:hover{transform:translateY(-6px) rotate(-1deg)}
+.cn{font:400 32px/1 var(--disp);text-transform:uppercase;margin-top:auto}
+.cb{font-weight:700}.cp{font-size:14px;font-weight:700;opacity:.85}
+.fan{position:relative;height:170px;display:flex;justify-content:center;align-items:center}
+.fan span{position:absolute;width:52%;max-width:150px;transform:translateX(calc(var(--i)*22%)) rotate(calc(var(--i)*9deg));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.fan.n1 span{width:62%;max-width:170px}
+.fan.n6 span{width:40%;transform:translateX(calc(var(--i)*30%)) rotate(calc(var(--i)*7deg))}
+.fan img{filter:drop-shadow(0 6px 0 rgba(0,0,0,.25));max-height:150px;width:auto;margin:auto}
+.coll:hover .fan span,.card:hover .fan span,.card:focus-within .fan span{transform:translateX(calc(var(--i)*44%)) translateY(-8px) rotate(calc(var(--i)*16deg))}
+.fan.n1 span{transform:rotate(-4deg)!important}
+.card:hover .fan.n1 span{transform:rotate(4deg) scale(1.06)!important}
+/* shop */
+.toolbar{display:grid;gap:12px;margin-bottom:22px}
+.search{display:flex;align-items:center;gap:10px;background:#232633;border-radius:14px;padding:0 14px;max-width:440px}
+.search svg{width:20px;height:20px;fill:none;stroke:var(--off);stroke-width:2.5;flex:none}
+.search input{flex:1;height:48px;border:0;background:transparent;color:var(--off);font:500 16px var(--ui)}
+.search input:focus{outline:none}.search:focus-within{outline:3px solid var(--lime)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffff30;background:transparent;font-weight:700}
+.chip[aria-pressed=true]{background:var(--off);color:var(--mid);border-color:var(--off)}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;font-style:normal}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.card{background:#232633;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cv{border:0;padding:18px 10px 6px;background:radial-gradient(circle at 50% 60%,#ffffff12,transparent 70%)}
+.ci{padding:6px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cc{font-size:13px;font-weight:700;color:var(--lime)}
+.ci h3{font:700 18px/1.2 var(--ui);text-transform:none;letter-spacing:0}
+.pr{margin:0 0 8px;font-weight:700;font-size:18px}.pr small{font-size:13px;opacity:.7;font-weight:500}
+.ci .btn{margin-top:auto;align-self:flex-start;background:var(--off);color:var(--mid)}
+.empty{padding:40px;text-align:center;border:2px dashed #ffffff30;border-radius:22px}
+/* impact */
+#impact{background:var(--vio);color:#fff}
+#impact .head h2 i{color:var(--lime)}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-bottom:28px}
+.stat{background:#191B24;border-radius:22px;padding:22px}
+.stat b{display:block;font:400 clamp(44px,6vw,72px)/1 var(--disp);color:var(--lime)}
+.stat span{font-weight:700}
+.stat small{display:block;opacity:.8;margin-top:6px;font-size:14px}
+.imp-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.panel{background:#ffffff1a;border-radius:22px;padding:22px}
+.panel h3{font-size:30px;margin-bottom:10px}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.bar .tk{height:14px;border-radius:7px;background:#ffffff26;overflow:hidden}
+.bar .tk i{display:block;height:100%;background:var(--lime);width:0;transition:width .5s}
+.formula{background:#191B24;border-radius:14px;padding:14px;font-size:15px;line-height:1.7}
+.formula b{color:var(--lime)}
+.ctl{display:grid;gap:12px;margin-top:14px}
+.ctl label{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:700}
+.ctl input[type=number]{width:120px;height:44px;border-radius:10px;border:2px solid #ffffff40;background:#191B24;color:#fff;font:700 16px var(--ui);padding:0 10px}
+.toggle{width:52px;height:30px;accent-color:var(--lime)}
+.ledger{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.ledger th,.ledger td{text-align:left;padding:8px 6px;border-bottom:1px solid #ffffff2a}
+.ledger td:last-child,.ledger th:last-child{text-align:right}
+.help{background:#191B24;border-radius:22px;padding:22px;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.help div b{display:block;font:400 26px/1.1 var(--disp);color:var(--cy)}
+.help p{margin:0 0 6px;grid-column:1/-1}
+/* about/footer */
+#about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.note{border-radius:22px;padding:22px;background:#232633}
+.note h3{font-size:28px;margin-bottom:8px;color:var(--lime)}
+footer{background:#10121a;padding:40px 0 60px;font-size:14px}
+footer .logo{font-size:48px;display:inline-block;margin-bottom:10px}
+/* drawer + dialog */
+.scrim{position:fixed;inset:0;background:#000a;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#191B24;z-index:61;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 0 var(--lime)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #ffffff1a}
+.dh h2{font-size:34px}
+.db{flex:1;overflow-y:auto;padding:16px 18px}
+.df{padding:16px 18px;border-top:1px solid #ffffff1a;background:#1f2230}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12}
+.line .lt{width:64px;height:64px;display:grid;place-items:center;background:#232633;border-radius:12px;padding:4px}
+.line .lt img{max-height:56px;width:auto}
+.line h4{margin:0;font-size:15px}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.qty button{width:36px;height:36px;border-radius:10px;border:2px solid #ffffff30;background:transparent;font-weight:700}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.qty .rm,.rm{width:auto;background:none;border:0;text-decoration:underline;font-size:13px;padding:8px 4px;min-height:36px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.sum .tot{font:400 26px var(--disp);padding-top:6px}
+.give{margin-top:12px;background:var(--vio);border-radius:14px;padding:12px 14px;font-size:14px}
+.give b{color:var(--lime)}
+.charities{display:grid;gap:8px;margin:12px 0}
+.charities label{display:flex;gap:12px;align-items:center;border:2px solid #ffffff26;border-radius:14px;padding:12px;font-weight:700;cursor:pointer}
+.charities label:has(input:checked){border-color:var(--lime);background:#D0F53B14}
+.charities input{width:20px;height:20px;accent-color:var(--lime)}
+.small{font-size:13px;opacity:.85}
+dialog{border:0;border-radius:26px;padding:0;background:#191B24;color:var(--off);width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:#000b}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.dl .dv{background:var(--dbg,#232633);display:grid;place-items:center;padding:28px;min-height:300px}
+.dl .dv img{max-height:340px;width:auto}
+.dl .dv .fan{height:300px;width:100%}.dl .dv .fan img{max-height:220px}
+.dl .dc{padding:24px;display:flex;flex-direction:column;gap:10px}
+.dl .dc h3{font-size:40px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#191B24;color:#fff;font-size:22px;z-index:2}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;min-height:0;padding-top:24px}.stage{max-height:420px;order:-1;width:min(100%,420px);margin:0 auto}
+.mate{grid-template-columns:1fr}.mate.flip .mate-art{order:0}.imp-grid,.dl{grid-template-columns:1fr}.dl .dv{min-height:220px}.dl .dv img{max-height:240px}.pname{display:none}}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">Internal prototype. Prices and charity options are illustrative, artwork is not yet commercially cleared, and nothing here takes real orders or payments.</div>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="DIFFERENT. home">DIFFERENT<b>.</b></a>
+    <nav class="links" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#crew">Meet the Crew</a><a href="#collections">Collections</a><a href="#impact">Our Impact</a><a href="#about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="motionBtn" aria-pressed="true" title="Turn animation on or off">Motion on</button>
+      <button class="icon-btn cartbtn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 4h3l2.4 11h10l2-8H7"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Series 01 characters">
+  <div class="grid-bg"></div>
+  <svg class="deco bolt b1" viewBox="0 0 60 100"><polygon points="38,2 6,58 28,58 18,98 56,38 34,38 48,2"/></svg>
+  <svg class="deco bolt b2" viewBox="0 0 60 100"><polygon points="38,2 6,58 28,58 18,98 56,38 34,38 48,2"/></svg>
+  <div class="deco checker"></div>
+  <i class="deco px p1"></i><i class="deco px p2"></i><i class="deco px p3"></i><i class="deco px p4"></i>
+  <svg class="deco spark s1" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg>
+  <svg class="deco spark s2" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg>
+  <div class="wrap">
+    <div class="hero-in" id="heroIn">
+      <div class="copy" aria-live="polite">
+        <span class="kick" id="hKick"><b>SERIES 01</b><span>Six characters</span></span>
+        <h1 id="hHead"><span class="u">Normal</span> is overrated.</h1>
+        <p class="sub" id="hSub">Six characters. Different personalities. One world.</p>
+        <div class="ctas"><a class="btn" href="#series" id="hCta1"><span>Explore Series 01</span></a><a class="btn ghost" href="#crew" id="hCta2"><span>Meet the crew</span></a></div>
+      </div>
+      <div class="stage parallax" id="stage">
+        <div class="giant" id="giant" aria-hidden="true">Crew</div>
+        <div class="cluster" id="stageInner"><span class="cl c0"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Pixel PIX-001" decoding="async"></span><span class="cl c1"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="Boo BOO-001" decoding="async"></span><span class="cl c2"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Glitch GLI-001" decoding="async"></span><span class="cl c3"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Nova CHA-A-001" decoding="async"></span><span class="cl c4"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="Riot CHA-B-001" decoding="async"></span><span class="cl c5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="Shred SHR-001" decoding="async"></span></div>
+      </div>
+    </div>
+    <div class="picker">
+      <button class="arrow" id="prev" aria-label="Previous character"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="thumbs" id="thumbs"><button class="th" data-i="0" aria-label="The whole crew"><span class="crewdot">6</span></button><button class="th" data-i="1" aria-label="Pixel"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="" decoding="async"></button><button class="th" data-i="2" aria-label="Boo"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" decoding="async"></button><button class="th" data-i="3" aria-label="Glitch"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="" decoding="async"></button><button class="th" data-i="4" aria-label="Nova"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="" decoding="async"></button><button class="th" data-i="5" aria-label="Riot"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" decoding="async"></button><button class="th" data-i="6" aria-label="Shred"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="" decoding="async"></button></div>
+      <button class="arrow" id="next" aria-label="Next character"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="pname" id="pname">1 / 7 · The crew</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr"><span>Normal is overrated</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Different by design</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Small things. Big feelings. Real impact.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Your style. Your story. Your impact.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Six characters. One world.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Normal is overrated</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Different by design</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Small things. Big feelings. Real impact.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Your style. Your story. Your impact.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg><span>Six characters. One world.</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></svg></div></div>
+
+<section class="band" id="series">
+  <div class="pin" id="pin">
+    <div class="sticky wrap">
+      <div class="sidecol"><div class="head" style="margin-bottom:16px">
+        <h2>Series <i>01</i>, exploded</h2>
+        <p>The full third-iteration sheet, piece by piece. Scroll or drag the slider to pull it apart, then tap any sticker for a closer look.</p>
+      </div>
+      <div class="sheetctl">
+        <label for="spread">Spread <input type="range" id="spread" min="0" max="100" value="0"></label>
+        <button class="btn sm lime" id="explode"><span>Explode</span></button>
+        <button class="btn sm ghost" id="assemble"><span>Reassemble</span></button>
+      </div></div>
+      <div class="sheetbox"><div class="sheet" id="sheet"><div class="title">Collectible sticker pack <b>// Series 01</b></div><button class="sk" data-art="pix-001-np2" style="left:1.501%;top:7.774%;width:27.189%;--d:0" aria-label="Pixel, PIX-001. Open details"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Pixel" loading=lazy decoding="async"><em>Pixel</em></button><button class="sk" data-art="offline" style="left:27.106%;top:8.765%;width:24.604%;--d:1" aria-label="Offline is okay., Pixel statement. Open details"><img class="" src="art/offline.webp" width="295" height="220" alt="Offline is okay." loading=lazy decoding="async"><em>Offline is okay.</em></button><button class="sk" data-art="boo-001-np2" style="left:49.958%;top:8.308%;width:27.440%;--d:2" aria-label="Boo, BOO-001. Open details"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="Boo" loading=lazy decoding="async"><em>Boo</em></button><button class="sk" data-art="quiet" style="left:77.231%;top:10.976%;width:21.852%;--d:3" aria-label="Quiet mode activated., Boo statement. Open details"><img class="" src="art/quiet.webp" width="262" height="250" alt="Quiet mode activated." loading=lazy decoding="async"><em>Quiet mode activated.</em></button><button class="sk" data-art="gli-001-np2" style="left:29.775%;top:25.534%;width:31.943%;--d:4" aria-label="Glitch, GLI-001. Open details"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Glitch" loading=lazy decoding="async"><em>Glitch</em></button><button class="sk" data-art="notabug" style="left:62.135%;top:36.128%;width:35.530%;--d:5" aria-label="Not a bug. A feature., Glitch statement. Open details"><img class="" src="art/notabug.webp" width="426" height="203" alt="Not a bug. A feature." loading=lazy decoding="async"><em>Not a bug. A feature.</em></button><button class="sk" data-art="cha-a-001-np2" style="left:1.168%;top:43.902%;width:28.274%;--d:6" aria-label="Nova, CHA-A-001. Open details"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Nova" loading=lazy decoding="async"><em>Nova</em></button><button class="sk" data-art="perfectly" style="left:30.108%;top:53.201%;width:24.771%;--d:7" aria-label="Perfectly imperfect., Nova statement. Open details"><img class="" src="art/perfectly.webp" width="297" height="207" alt="Perfectly imperfect." loading=lazy decoding="async"><em>Perfectly imperfect.</em></button><button class="sk" data-art="cha-b-001-np2" style="left:54.045%;top:50.305%;width:40.450%;--d:8" aria-label="Riot, CHA-B-001. Open details"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="Riot" loading=lazy decoding="async"><em>Riot</em></button><button class="sk" data-art="embrace" style="left:79.483%;top:51.448%;width:19.516%;--d:9" aria-label="Embrace the weird., Riot statement. Open details"><img class="" src="art/embrace.webp" width="234" height="227" alt="Embrace the weird." loading=lazy decoding="async"><em>Embrace the weird.</em></button><button class="sk" data-art="shr-001-np2" style="left:14.178%;top:66.463%;width:42.118%;--d:10" aria-label="Shred, SHR-001. Open details"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="Shred" loading=lazy decoding="async"><em>Shred</em></button><button class="sk" data-art="flow" style="left:55.379%;top:76.372%;width:25.688%;--d:11" aria-label="Find your flow., Shred statement. Open details"><img class="" src="art/flow.webp" width="308" height="274" alt="Find your flow." loading=lazy decoding="async"><em>Find your flow.</em></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="crew" aria-label="Meet the crew">
+  <div class="wrap band" style="padding-bottom:28px"><div class="head" style="margin:0"><h2>Meet the <i>crew</i></h2><p>Six characters, six personalities, one world. Every image here is the exact Series 01 artwork.</p></div></div>
+  
+<article class="mate" id="crew-pixel" style="--bg:#FF7947;--ink:#191B24;--a1:#FFE000;--a2:#8555E8">
+  <div class="mate-art rv"><div class="bigname" aria-hidden="true">Pixel</div>
+    <div class="float"><img class="hero-img" src="art/pix-001-np2.webp" width="326" height="461" alt="Pixel, PIX-001, Series 01 artwork" loading=lazy decoding="async"></div>
+    <div class="float s2"><img class="st-img" src="art/offline.webp" width="295" height="220" alt="Offline is okay." loading=lazy decoding="async"></div></div>
+  <div class="mate-copy rv">
+    <p class="plate"><span>PIX-001</span> Series 01</p>
+    <h3>Pixel</h3>
+    <p class="tagline">The quiet gamer.</p>
+    <p>Clever, curious and observant. Introverted but confident, into games, music and tech, and knows when it is time to log off and recharge.</p>
+    <h4>Message bank <small>ideas for future stickers, not designed yet</small></h4>
+    <ul class="bank"><li>Social battery: 1%</li><li>Mentally buffering</li><li>Pause is allowed</li><li>Be your own player</li></ul>
+    <ul class="sw" aria-label="Pixel colour palette"><li style="--c:#FF7947"><span></span>#FF7947</li><li style="--c:#191B24"><span></span>#191B24</li><li style="--c:#FFE000"><span></span>#FFE000</li><li style="--c:#00C9DF"><span></span>#00C9DF</li><li style="--c:#8555E8"><span></span>#8555E8</li></ul>
+    <div class="ctas"><a class="btn" href="#shop" data-filter-char="pixel">Shop Pixel</a>
+    <button class="btn ghost" data-add="pixel-duo">Add duo pack · A$11.95</button></div>
+  </div>
+</article>
+<article class="mate flip" id="crew-boo" style="--bg:#7448DA;--ink:#FFFFFF;--a1:#00C9DF;--a2:#F44D9E">
+  <div class="mate-art rv"><div class="bigname" aria-hidden="true">Boo</div>
+    <div class="float"><img class="hero-img" src="art/boo-001-np2.webp" width="329" height="384" alt="Boo, BOO-001, Series 01 artwork" loading=lazy decoding="async"></div>
+    <div class="float s2"><img class="st-img" src="art/quiet.webp" width="262" height="250" alt="Quiet mode activated." loading=lazy decoding="async"></div></div>
+  <div class="mate-copy rv">
+    <p class="plate"><span>BOO-001</span> Series 01</p>
+    <h3>Boo</h3>
+    <p class="tagline">Finds comfort in a quieter world.</p>
+    <p>Thoughtful, sensitive and gentle, with a quiet kind of courage. Boo knows when to turn the volume down and take some space.</p>
+    <h4>Message bank <small>ideas for future stickers, not designed yet</small></h4>
+    <ul class="bank"><li>It&#x27;s okay to need space</li><li>The world is a little loud</li><li>Quiet doesn&#x27;t mean weak</li><li>Less noise, more me</li></ul>
+    <ul class="sw" aria-label="Boo colour palette"><li style="--c:#F4F1E8"><span></span>#F4F1E8</li><li style="--c:#8555E8"><span></span>#8555E8</li><li style="--c:#00C9DF"><span></span>#00C9DF</li><li style="--c:#F44D9E"><span></span>#F44D9E</li><li style="--c:#FF7947"><span></span>#FF7947</li></ul>
+    <div class="ctas"><a class="btn" href="#shop" data-filter-char="boo">Shop Boo</a>
+    <button class="btn ghost" data-add="boo-duo">Add duo pack · A$11.95</button></div>
+  </div>
+</article>
+<article class="mate" id="crew-glitch" style="--bg:#00C9DF;--ink:#191B24;--a1:#8555E8;--a2:#F44D9E">
+  <div class="mate-art rv"><div class="bigname" aria-hidden="true">Glitch</div>
+    <div class="float"><img class="hero-img" src="art/gli-001-np2.webp" width="383" height="355" alt="Glitch, GLI-001, Series 01 artwork" loading=lazy decoding="async"></div>
+    <div class="float s2"><img class="st-img" src="art/notabug.webp" width="426" height="203" alt="Not a bug. A feature." loading=lazy decoding="async"></div></div>
+  <div class="mate-copy rv">
+    <p class="plate"><span>GLI-001</span> Series 01</p>
+    <h3>Glitch</h3>
+    <p class="tagline">Thinks differently. Solves problems.</p>
+    <p>Analytical, inventive and endlessly curious. Glitch treats mistakes as experiments and every difference as an upgrade.</p>
+    <h4>Message bank <small>ideas for future stickers, not designed yet</small></h4>
+    <ul class="bank"><li>Still in beta</li><li>Overthinking.exe</li><li>Reset. Recharge. Retry</li><li>Update in progress</li></ul>
+    <ul class="sw" aria-label="Glitch colour palette"><li style="--c:#191B24"><span></span>#191B24</li><li style="--c:#00C9DF"><span></span>#00C9DF</li><li style="--c:#3A5BA9"><span></span>#3A5BA9</li><li style="--c:#8555E8"><span></span>#8555E8</li><li style="--c:#F44D9E"><span></span>#F44D9E</li></ul>
+    <div class="ctas"><a class="btn" href="#shop" data-filter-char="glitch">Shop Glitch</a>
+    <button class="btn ghost" data-add="glitch-duo">Add duo pack · A$11.95</button></div>
+  </div>
+</article>
+<article class="mate flip" id="crew-chaosa" style="--bg:#FFD83D;--ink:#191B24;--a1:#8555E8;--a2:#00C9DF">
+  <div class="mate-art rv"><div class="bigname" aria-hidden="true">Nova</div>
+    <div class="float"><img class="hero-img" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Nova, CHA-A-001, Series 01 artwork" loading=lazy decoding="async"></div>
+    <div class="float s2"><img class="st-img" src="art/perfectly.webp" width="297" height="207" alt="Perfectly imperfect." loading=lazy decoding="async"></div></div>
+  <div class="mate-copy rv">
+    <p class="plate"><span>CHA-A-001</span> Series 01</p>
+    <h3>Nova</h3><p class="was">Formerly Chaos A. Nameplate updated for the web only; print masters still to come.</p>
+    <p class="tagline">Finds beauty in imperfection.</p>
+    <p>Creative, unpredictable and a little bit melty. Nova is living proof that unfinished can still be brilliant.</p>
+    <h4>Message bank <small>ideas for future stickers, not designed yet</small></h4>
+    <ul class="bank"><li>Beautifully unfinished</li><li>Messy is magic</li><li>Too many ideas</li><li>Create your own world</li></ul>
+    <ul class="sw" aria-label="Nova colour palette"><li style="--c:#FFD83D"><span></span>#FFD83D</li><li style="--c:#8555E8"><span></span>#8555E8</li><li style="--c:#00C9DF"><span></span>#00C9DF</li><li style="--c:#F44D9E"><span></span>#F44D9E</li><li style="--c:#191B24"><span></span>#191B24</li></ul>
+    <div class="ctas"><a class="btn" href="#shop" data-filter-char="chaosa">Shop Nova</a>
+    <button class="btn ghost" data-add="chaosa-duo">Add duo pack · A$11.95</button></div>
+  </div>
+</article>
+<article class="mate" id="crew-chaosb" style="--bg:#F44D9E;--ink:#191B24;--a1:#00C9DF;--a2:#D0F53B">
+  <div class="mate-art rv"><div class="bigname" aria-hidden="true">Riot</div>
+    <div class="float"><img class="hero-img" src="art/cha-b-001-np2.webp" width="485" height="341" alt="Riot, CHA-B-001, Series 01 artwork" loading=lazy decoding="async"></div>
+    <div class="float s2"><img class="st-img" src="art/embrace.webp" width="234" height="227" alt="Embrace the weird." loading=lazy decoding="async"></div></div>
+  <div class="mate-copy rv">
+    <p class="plate"><span>CHA-B-001</span> Series 01</p>
+    <h3>Riot</h3><p class="was">Formerly Chaos B. Nameplate updated for the web only; print masters still to come.</p>
+    <p class="tagline">Creates without following the rules.</p>
+    <p>Imaginative, energetic and friendly. Riot colours outside the lines on purpose and has a great time doing it.</p>
+    <h4>Message bank <small>ideas for future stickers, not designed yet</small></h4>
+    <ul class="bank"><li>Normal is overrated</li><li>Colour outside the lines</li><li>Messy is magic</li><li>Create your own world</li></ul>
+    <ul class="sw" aria-label="Riot colour palette"><li style="--c:#00C9DF"><span></span>#00C9DF</li><li style="--c:#F44D9E"><span></span>#F44D9E</li><li style="--c:#8555E8"><span></span>#8555E8</li><li style="--c:#FFE000"><span></span>#FFE000</li><li style="--c:#FF7947"><span></span>#FF7947</li><li style="--c:#D0F53B"><span></span>#D0F53B</li></ul>
+    <div class="ctas"><a class="btn" href="#shop" data-filter-char="chaosb">Shop Riot</a>
+    <button class="btn ghost" data-add="chaosb-duo">Add duo pack · A$11.95</button></div>
+  </div>
+</article>
+<article class="mate flip" id="crew-shred" style="--bg:#A8EF00;--ink:#10121C;--a1:#087DDF;--a2:#FF8500">
+  <div class="mate-art rv"><div class="bigname" aria-hidden="true">Shred</div>
+    <div class="float"><img class="hero-img" src="art/shr-001-np2.webp" width="505" height="425" alt="Shred, SHR-001, Series 01 artwork" loading=lazy decoding="async"></div>
+    <div class="float s2"><img class="st-img" src="art/flow.webp" width="308" height="274" alt="Find your flow." loading=lazy decoding="async"></div></div>
+  <div class="mate-copy rv">
+    <p class="plate"><span>SHR-001</span> Series 01</p>
+    <h3>Shred</h3>
+    <p class="tagline">Finds freedom in movement.</p>
+    <p>Adventurous, determined and playful. Shred falls, gets up and goes again, and enjoys every bit of the ride.</p>
+    <h4>Message bank <small>ideas for future stickers, not designed yet</small></h4>
+    <ul class="bank"><li>Keep rolling</li><li>Fall. Get up. Repeat</li><li>Progress over perfection</li><li>One more try</li></ul>
+    <ul class="sw" aria-label="Shred colour palette"><li style="--c:#A8EF00"><span></span>#A8EF00</li><li style="--c:#00BFA5"><span></span>#00BFA5</li><li style="--c:#087DDF"><span></span>#087DDF</li><li style="--c:#FFE000"><span></span>#FFE000</li><li style="--c:#FF8500"><span></span>#FF8500</li><li style="--c:#F43791"><span></span>#F43791</li><li style="--c:#48268A"><span></span>#48268A</li></ul>
+    <div class="ctas"><a class="btn" href="#shop" data-filter-char="shred">Shop Shred</a>
+    <button class="btn ghost" data-add="shred-duo">Add duo pack · A$11.95</button></div>
+  </div>
+</article>
+</section>
+
+<section class="band" id="collections">
+  <div class="wrap">
+    <div class="head"><h2>Collect<i>ions</i></h2><p>Built around bundles, because single stickers plus postage rarely make sense for the buyer or the business.</p></div>
+    <div class="colls"><button class="coll" data-filter-cat="single"><div class="fan n3"><span style="--i:-1.0"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Singles" loading=lazy decoding="async"></span><span style="--i:0.0"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span><span style="--i:1.0"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span></div><span class="cn">Singles</span><span class="cb">One sticker, any of the twelve.</span><span class="cp">12 options · from A$5.95</span></button><button class="coll" data-filter-cat="duo"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="Duo packs" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/flow.webp" width="308" height="274" alt="" loading=lazy decoding="async"></span></div><span class="cn">Duo packs</span><span class="cb">A character and their statement.</span><span class="cp">6 options · from A$11.95</span></button><button class="coll" data-filter-cat="crew"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Crew packs" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/perfectly.webp" width="297" height="207" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/embrace.webp" width="234" height="227" alt="" loading=lazy decoding="async"></span></div><span class="cn">Crew packs</span><span class="cb">Two characters, two statements, one mood.</span><span class="cp">3 options · from A$19.95</span></button><button class="coll" data-filter-cat="complete"><div class="fan n6"><span style="--i:-2.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Complete series" loading=lazy decoding="async"></span><span style="--i:-1.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" loading=lazy decoding="async"></span><span style="--i:2.5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="" loading=lazy decoding="async"></span></div><span class="cn">Complete series</span><span class="cb">All twelve. The full Series 01 sheet.</span><span class="cp">1 option · from A$34.95</span></button></div>
+  </div>
+</section>
+
+<section class="band grid-bg" id="shop" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>The <i>shop</i></h2><p>A working demo store. Search, filter, add to cart and try the checkout. All prices are illustrative.</p></div>
+    <div class="toolbar">
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search stickers and packs" aria-label="Search stickers and packs"></div>
+      <div class="chips" id="charChips" aria-label="Filter by character"></div>
+      <div class="chips" id="catChips" aria-label="Filter by product type"></div>
+    </div>
+    <div class="cards" id="cards"><article class="card" data-id="pixel-die" data-cat="single" data-chars="pixel" data-q="pixel die-cut pixel singles">
+  <button class="cv" data-detail="pixel-die" aria-label="View Pixel die-cut"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Pixel die-cut" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Pixel die-cut</h3>
+  <p class="pr">A$6.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="pixel-die">Add to cart</button></div></article><article class="card" data-id="boo-die" data-cat="single" data-chars="boo" data-q="boo die-cut boo singles">
+  <button class="cv" data-detail="boo-die" aria-label="View Boo die-cut"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="Boo die-cut" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Boo die-cut</h3>
+  <p class="pr">A$6.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="boo-die">Add to cart</button></div></article><article class="card" data-id="glitch-die" data-cat="single" data-chars="glitch" data-q="glitch die-cut glitch singles">
+  <button class="cv" data-detail="glitch-die" aria-label="View Glitch die-cut"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Glitch die-cut" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Glitch die-cut</h3>
+  <p class="pr">A$6.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="glitch-die">Add to cart</button></div></article><article class="card" data-id="chaosa-die" data-cat="single" data-chars="chaosa" data-q="nova die-cut nova singles">
+  <button class="cv" data-detail="chaosa-die" aria-label="View Nova die-cut"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Nova die-cut" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Nova die-cut</h3>
+  <p class="pr">A$6.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="chaosa-die">Add to cart</button></div></article><article class="card" data-id="chaosb-die" data-cat="single" data-chars="chaosb" data-q="riot die-cut riot singles">
+  <button class="cv" data-detail="chaosb-die" aria-label="View Riot die-cut"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="Riot die-cut" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Riot die-cut</h3>
+  <p class="pr">A$6.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="chaosb-die">Add to cart</button></div></article><article class="card" data-id="shred-die" data-cat="single" data-chars="shred" data-q="shred die-cut shred singles">
+  <button class="cv" data-detail="shred-die" aria-label="View Shred die-cut"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="Shred die-cut" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Shred die-cut</h3>
+  <p class="pr">A$6.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="shred-die">Add to cart</button></div></article><article class="card" data-id="pixel-st" data-cat="single" data-chars="pixel" data-q="offline is okay pixel singles">
+  <button class="cv" data-detail="pixel-st" aria-label="View Offline is okay"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/offline.webp" width="295" height="220" alt="Offline is okay" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Offline is okay</h3>
+  <p class="pr">A$5.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="pixel-st">Add to cart</button></div></article><article class="card" data-id="boo-st" data-cat="single" data-chars="boo" data-q="quiet mode activated boo singles">
+  <button class="cv" data-detail="boo-st" aria-label="View Quiet mode activated"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/quiet.webp" width="262" height="250" alt="Quiet mode activated" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Quiet mode activated</h3>
+  <p class="pr">A$5.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="boo-st">Add to cart</button></div></article><article class="card" data-id="glitch-st" data-cat="single" data-chars="glitch" data-q="not a bug. a feature glitch singles">
+  <button class="cv" data-detail="glitch-st" aria-label="View Not a bug. A feature"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/notabug.webp" width="426" height="203" alt="Not a bug. A feature" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Not a bug. A feature</h3>
+  <p class="pr">A$5.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="glitch-st">Add to cart</button></div></article><article class="card" data-id="chaosa-st" data-cat="single" data-chars="chaosa" data-q="perfectly imperfect nova singles">
+  <button class="cv" data-detail="chaosa-st" aria-label="View Perfectly imperfect"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/perfectly.webp" width="297" height="207" alt="Perfectly imperfect" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Perfectly imperfect</h3>
+  <p class="pr">A$5.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="chaosa-st">Add to cart</button></div></article><article class="card" data-id="chaosb-st" data-cat="single" data-chars="chaosb" data-q="embrace the weird riot singles">
+  <button class="cv" data-detail="chaosb-st" aria-label="View Embrace the weird"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/embrace.webp" width="234" height="227" alt="Embrace the weird" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Embrace the weird</h3>
+  <p class="pr">A$5.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="chaosb-st">Add to cart</button></div></article><article class="card" data-id="shred-st" data-cat="single" data-chars="shred" data-q="find your flow shred singles">
+  <button class="cv" data-detail="shred-st" aria-label="View Find your flow"><div class="fan n1"><span style="--i:0.0"><img class="" src="art/flow.webp" width="308" height="274" alt="Find your flow" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Singles</span><h3>Find your flow</h3>
+  <p class="pr">A$5.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="shred-st">Add to cart</button></div></article><article class="card" data-id="pixel-duo" data-cat="duo" data-chars="pixel" data-q="pixel duo pack pixel duo packs">
+  <button class="cv" data-detail="pixel-duo" aria-label="View Pixel duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Pixel duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Duo packs</span><h3>Pixel duo pack</h3>
+  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="pixel-duo">Add to cart</button></div></article><article class="card" data-id="boo-duo" data-cat="duo" data-chars="boo" data-q="boo duo pack boo duo packs">
+  <button class="cv" data-detail="boo-duo" aria-label="View Boo duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="Boo duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/quiet.webp" width="262" height="250" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Duo packs</span><h3>Boo duo pack</h3>
+  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="boo-duo">Add to cart</button></div></article><article class="card" data-id="glitch-duo" data-cat="duo" data-chars="glitch" data-q="glitch duo pack glitch duo packs">
+  <button class="cv" data-detail="glitch-duo" aria-label="View Glitch duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Glitch duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/notabug.webp" width="426" height="203" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Duo packs</span><h3>Glitch duo pack</h3>
+  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="glitch-duo">Add to cart</button></div></article><article class="card" data-id="chaosa-duo" data-cat="duo" data-chars="chaosa" data-q="nova duo pack nova duo packs">
+  <button class="cv" data-detail="chaosa-duo" aria-label="View Nova duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Nova duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/perfectly.webp" width="297" height="207" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Duo packs</span><h3>Nova duo pack</h3>
+  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="chaosa-duo">Add to cart</button></div></article><article class="card" data-id="chaosb-duo" data-cat="duo" data-chars="chaosb" data-q="riot duo pack riot duo packs">
+  <button class="cv" data-detail="chaosb-duo" aria-label="View Riot duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="Riot duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/embrace.webp" width="234" height="227" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Duo packs</span><h3>Riot duo pack</h3>
+  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="chaosb-duo">Add to cart</button></div></article><article class="card" data-id="shred-duo" data-cat="duo" data-chars="shred" data-q="shred duo pack shred duo packs">
+  <button class="cv" data-detail="shred-duo" aria-label="View Shred duo pack"><div class="fan n2"><span style="--i:-0.5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="Shred duo pack" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/flow.webp" width="308" height="274" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Duo packs</span><h3>Shred duo pack</h3>
+  <p class="pr">A$11.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="shred-duo">Add to cart</button></div></article><article class="card" data-id="pack-quiet" data-cat="crew" data-chars="pixel boo" data-q="recharge crew pack pixel boo crew packs">
+  <button class="cv" data-detail="pack-quiet" aria-label="View Recharge crew pack"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Recharge crew pack" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/quiet.webp" width="262" height="250" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Crew packs</span><h3>Recharge crew pack</h3>
+  <p class="pr">A$19.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="pack-quiet">Add to cart</button></div></article><article class="card" data-id="pack-weird" data-cat="crew" data-chars="chaosa chaosb" data-q="make it weird crew pack nova riot crew packs">
+  <button class="cv" data-detail="pack-weird" aria-label="View Make it weird crew pack"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="Make it weird crew pack" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/perfectly.webp" width="297" height="207" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/embrace.webp" width="234" height="227" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Crew packs</span><h3>Make it weird crew pack</h3>
+  <p class="pr">A$19.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="pack-weird">Add to cart</button></div></article><article class="card" data-id="pack-build" data-cat="crew" data-chars="glitch shred" data-q="build and ride crew pack glitch shred crew packs">
+  <button class="cv" data-detail="pack-build" aria-label="View Build and ride crew pack"><div class="fan n4"><span style="--i:-1.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="Build and ride crew pack" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/notabug.webp" width="426" height="203" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/flow.webp" width="308" height="274" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Crew packs</span><h3>Build and ride crew pack</h3>
+  <p class="pr">A$19.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="pack-build">Add to cart</button></div></article><article class="card" data-id="series-01" data-cat="complete" data-chars="pixel boo glitch chaosa chaosb shred" data-q="complete series 01 pixel boo glitch nova riot shred complete series">
+  <button class="cv" data-detail="series-01" aria-label="View Complete Series 01"><div class="fan n6"><span style="--i:-2.5"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="Complete Series 01" loading=lazy decoding="async"></span><span style="--i:-1.5"><img class="" src="art/offline.webp" width="295" height="220" alt="" loading=lazy decoding="async"></span><span style="--i:-0.5"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><span style="--i:0.5"><img class="" src="art/quiet.webp" width="262" height="250" alt="" loading=lazy decoding="async"></span><span style="--i:1.5"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="" loading=lazy decoding="async"></span><span style="--i:2.5"><img class="" src="art/notabug.webp" width="426" height="203" alt="" loading=lazy decoding="async"></span></div></button>
+  <div class="ci"><span class="cc">Complete series</span><h3>Complete Series 01</h3>
+  <p class="pr">A$34.95 <small>illustrative</small></p>
+  <button class="btn sm" data-add="series-01">Add to cart</button></div></article></div>
+    <p class="empty" id="empty" hidden>Nothing matches that. Try another character or clear the search.</p>
+  </div>
+</section>
+
+<section class="band" id="impact">
+  <div class="wrap">
+    <div class="head"><h2>Your purchase. <i>Your impact.</i></h2><p>A proposed 5% of eligible sales goes to the youth mental health organisation each customer picks, at no extra cost to them. The business funds it.</p></div>
+    <div class="big3">
+      <div class="stat"><b id="paid">A$0.00</b><span>Donations paid</span><small>Verified transfers with charity-issued receipts. None yet: the store is not live.</small></div>
+      <div class="stat"><b id="accrued">A$0.00</b><span>Accrued, not yet paid</span><small>Real orders only. Demo orders never count.</small></div>
+      <div class="stat"><b id="demoAcc">A$0.00</b><span>Demo orders, this visit</span><small>What your test orders would have set aside. Resets when you leave.</small></div>
+    </div>
+    <div class="imp-grid">
+      <div class="panel">
+        <h3>How it's worked out</h3>
+        <div class="formula">Eligible sales = product sales after discounts and refunds, <b>excluding shipping</b> and GST where the business is registered.<br>Donation = eligible sales × <b id="rateTxt">5%</b>, recorded per order and adjusted for refunds.</div>
+        <div class="ctl">
+          <label for="exAmt">Try an order of A$ <input type="number" id="exAmt" min="0" step="0.05" value="34.95"></label>
+          <label for="rate">Donation rate <input type="range" id="rate" min="1" max="10" step="0.5" value="5"> <span id="rateVal">5%</span></label>
+          <label for="gst"><input type="checkbox" id="gst" class="toggle"> Business registered for GST (prices include 10% GST)</label>
+          <p style="margin:0">Eligible <b id="exElig">A$34.95</b> → donation <b id="exDon" style="color:var(--lime)">A$1.75</b></p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Demo ledger</h3>
+        <p class="small" style="margin:0">Demo orders placed in this visit, split by the charity chosen. These are not donations.</p>
+        <div class="bars" id="bars"></div>
+        <div class="scroll"><table class="ledger" id="ledger"><thead><tr><th>Order</th><th>Charity</th><th>Would accrue</th></tr></thead><tbody><tr><td colspan="3">No demo orders yet. Add something to the cart and check out.</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div class="help">
+      <p><b>Need to talk to someone?</b> If you or someone else is in danger right now, call 000.</p>
+      <div><b>Kids Helpline</b>1800 55 1800, any time, ages 5 to 25</div>
+      <div><b>Lifeline</b>13 11 14, 24/7 crisis support</div>
+      <div><b>Beyond Blue</b>1300 22 4636, 24/7</div>
+      <div><b>headspace</b>headspace.org.au, support for 12 to 25 year olds</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head"><h2>Different <i>by design</i></h2><p>An Australian youth lifestyle brand for people who'd rather stand out than fit in. Cool first, meaningful second.</p></div>
+    <div class="cols">
+      <div class="note"><h3>What we make</h3><p>Premium collectible stickers with original characters and statements, built for laptops, drink bottles, skate decks and desks. Clothing and other merch come later, only for designs people actually love.</p></div>
+      <div class="note"><h3>Why it matters</h3><p>Every character carries a feeling most young people know: needing a break, needing quiet, getting it wrong, being a bit weird. No labels, no lectures. Just good stuff that says it for you.</p></div>
+      <div class="note"><h3>Prototype status</h3><p>DIFFERENT. is a working name, not yet checked for trademark or domain. The artwork is a presentation concept that still needs clearance, print-ready masters and physical samples before anything is sold.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.3 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist.</p></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h2 id="dTitle">Your cart</h2><button class="icon-btn" id="closeCart" aria-label="Close cart">Close</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+<dialog id="dlg"><button class="x" id="dlgX" aria-label="Close">×</button><div id="dlgBody"></div></dialog>
+
+<script id="data" type="application/json">{"crew": [{"key": "pixel", "id": "PIX-001", "name": "Pixel", "art": "pix-001-np2", "st": "offline", "statement": "Offline is okay.", "tag": "The quiet gamer.", "t": ["#FF7947", "#191B24", "#FFE000", "#8555E8"]}, {"key": "boo", "id": "BOO-001", "name": "Boo", "art": "boo-001-np2", "st": "quiet", "statement": "Quiet mode activated.", "tag": "Finds comfort in a quieter world.", "t": ["#7448DA", "#FFFFFF", "#00C9DF", "#F44D9E"]}, {"key": "glitch", "id": "GLI-001", "name": "Glitch", "art": "gli-001-np2", "st": "notabug", "statement": "Not a bug. A feature.", "tag": "Thinks differently. Solves problems.", "t": ["#00C9DF", "#191B24", "#8555E8", "#F44D9E"]}, {"key": "chaosa", "id": "CHA-A-001", "name": "Nova", "art": "cha-a-001-np2", "st": "perfectly", "statement": "Perfectly imperfect.", "tag": "Finds beauty in imperfection.", "t": ["#FFD83D", "#191B24", "#8555E8", "#00C9DF"]}, {"key": "chaosb", "id": "CHA-B-001", "name": "Riot", "art": "cha-b-001-np2", "st": "embrace", "statement": "Embrace the weird.", "tag": "Creates without following the rules.", "t": ["#F44D9E", "#191B24", "#00C9DF", "#D0F53B"]}, {"key": "shred", "id": "SHR-001", "name": "Shred", "art": "shr-001-np2", "st": "flow", "statement": "Find your flow.", "tag": "Finds freedom in movement.", "t": ["#A8EF00", "#10121C", "#087DDF", "#FF8500"]}], "products": [{"id": "pixel-die", "name": "Pixel die-cut", "cat": "single", "chars": ["pixel"], "arts": ["pix-001-np2"], "price": 6.95, "desc": "Pixel (PIX-001) as a single die-cut sticker with a white border, exactly as drawn in Series 01."}, {"id": "boo-die", "name": "Boo die-cut", "cat": "single", "chars": ["boo"], "arts": ["boo-001-np2"], "price": 6.95, "desc": "Boo (BOO-001) as a single die-cut sticker with a white border, exactly as drawn in Series 01."}, {"id": "glitch-die", "name": "Glitch die-cut", "cat": "single", "chars": ["glitch"], "arts": ["gli-001-np2"], "price": 6.95, "desc": "Glitch (GLI-001) as a single die-cut sticker with a white border, exactly as drawn in Series 01."}, {"id": "chaosa-die", "name": "Nova die-cut", "cat": "single", "chars": ["chaosa"], "arts": ["cha-a-001-np2"], "price": 6.95, "desc": "Nova (CHA-A-001) as a single die-cut sticker with a white border, exactly as drawn in Series 01."}, {"id": "chaosb-die", "name": "Riot die-cut", "cat": "single", "chars": ["chaosb"], "arts": ["cha-b-001-np2"], "price": 6.95, "desc": "Riot (CHA-B-001) as a single die-cut sticker with a white border, exactly as drawn in Series 01."}, {"id": "shred-die", "name": "Shred die-cut", "cat": "single", "chars": ["shred"], "arts": ["shr-001-np2"], "price": 6.95, "desc": "Shred (SHR-001) as a single die-cut sticker with a white border, exactly as drawn in Series 01."}, {"id": "pixel-st", "name": "Offline is okay", "cat": "single", "chars": ["pixel"], "arts": ["offline"], "price": 5.95, "desc": "Pixel's statement sticker, cut from the Series 01 sheet."}, {"id": "boo-st", "name": "Quiet mode activated", "cat": "single", "chars": ["boo"], "arts": ["quiet"], "price": 5.95, "desc": "Boo's statement sticker, cut from the Series 01 sheet."}, {"id": "glitch-st", "name": "Not a bug. A feature", "cat": "single", "chars": ["glitch"], "arts": ["notabug"], "price": 5.95, "desc": "Glitch's statement sticker, cut from the Series 01 sheet."}, {"id": "chaosa-st", "name": "Perfectly imperfect", "cat": "single", "chars": ["chaosa"], "arts": ["perfectly"], "price": 5.95, "desc": "Nova's statement sticker, cut from the Series 01 sheet."}, {"id": "chaosb-st", "name": "Embrace the weird", "cat": "single", "chars": ["chaosb"], "arts": ["embrace"], "price": 5.95, "desc": "Riot's statement sticker, cut from the Series 01 sheet."}, {"id": "shred-st", "name": "Find your flow", "cat": "single", "chars": ["shred"], "arts": ["flow"], "price": 5.95, "desc": "Shred's statement sticker, cut from the Series 01 sheet."}, {"id": "pixel-duo", "name": "Pixel duo pack", "cat": "duo", "chars": ["pixel"], "arts": ["pix-001-np2", "offline"], "price": 11.95, "desc": "Pixel plus their statement, Offline is okay."}, {"id": "boo-duo", "name": "Boo duo pack", "cat": "duo", "chars": ["boo"], "arts": ["boo-001-np2", "quiet"], "price": 11.95, "desc": "Boo plus their statement, Quiet mode activated."}, {"id": "glitch-duo", "name": "Glitch duo pack", "cat": "duo", "chars": ["glitch"], "arts": ["gli-001-np2", "notabug"], "price": 11.95, "desc": "Glitch plus their statement, Not a bug. A feature."}, {"id": "chaosa-duo", "name": "Nova duo pack", "cat": "duo", "chars": ["chaosa"], "arts": ["cha-a-001-np2", "perfectly"], "price": 11.95, "desc": "Nova plus their statement, Perfectly imperfect."}, {"id": "chaosb-duo", "name": "Riot duo pack", "cat": "duo", "chars": ["chaosb"], "arts": ["cha-b-001-np2", "embrace"], "price": 11.95, "desc": "Riot plus their statement, Embrace the weird."}, {"id": "shred-duo", "name": "Shred duo pack", "cat": "duo", "chars": ["shred"], "arts": ["shr-001-np2", "flow"], "price": 11.95, "desc": "Shred plus their statement, Find your flow."}, {"id": "pack-quiet", "name": "Recharge crew pack", "cat": "crew", "chars": ["pixel", "boo"], "arts": ["pix-001-np2", "boo-001-np2", "offline", "quiet"], "price": 19.95, "desc": "Pixel and Boo with Offline is okay and Quiet mode activated. Four stickers for taking a break."}, {"id": "pack-weird", "name": "Make it weird crew pack", "cat": "crew", "chars": ["chaosa", "chaosb"], "arts": ["cha-a-001-np2", "cha-b-001-np2", "perfectly", "embrace"], "price": 19.95, "desc": "Nova and Riot with Perfectly imperfect and Embrace the weird. Four stickers."}, {"id": "pack-build", "name": "Build and ride crew pack", "cat": "crew", "chars": ["glitch", "shred"], "arts": ["gli-001-np2", "shr-001-np2", "notabug", "flow"], "price": 19.95, "desc": "Glitch and Shred with Not a bug. A feature. and Find your flow. Four stickers."}, {"id": "series-01", "name": "Complete Series 01", "cat": "complete", "chars": ["pixel", "boo", "glitch", "chaosa", "chaosb", "shred"], "arts": ["pix-001-np2", "offline", "boo-001-np2", "quiet", "gli-001-np2", "notabug", "cha-a-001-np2", "perfectly", "cha-b-001-np2", "embrace", "shr-001-np2", "flow"], "price": 34.95, "desc": "All twelve Series 01 stickers: six characters and six statements."}], "stickers": [{"art": "pix-001-np2", "label": "Pixel", "sub": "PIX-001", "char": "pixel", "kind": "character"}, {"art": "offline", "label": "Offline is okay.", "sub": "Pixel statement", "char": "pixel", "kind": "statement"}, {"art": "boo-001-np2", "label": "Boo", "sub": "BOO-001", "char": "boo", "kind": "character"}, {"art": "quiet", "label": "Quiet mode activated.", "sub": "Boo statement", "char": "boo", "kind": "statement"}, {"art": "gli-001-np2", "label": "Glitch", "sub": "GLI-001", "char": "glitch", "kind": "character"}, {"art": "notabug", "label": "Not a bug. A feature.", "sub": "Glitch statement", "char": "glitch", "kind": "statement"}, {"art": "cha-a-001-np2", "label": "Nova", "sub": "CHA-A-001", "char": "chaosa", "kind": "character"}, {"art": "perfectly", "label": "Perfectly imperfect.", "sub": "Nova statement", "char": "chaosa", "kind": "statement"}, {"art": "cha-b-001-np2", "label": "Riot", "sub": "CHA-B-001", "char": "chaosb", "kind": "character"}, {"art": "embrace", "label": "Embrace the weird.", "sub": "Riot statement", "char": "chaosb", "kind": "statement"}, {"art": "shr-001-np2", "label": "Shred", "sub": "SHR-001", "char": "shred", "kind": "character"}, {"art": "flow", "label": "Find your flow.", "sub": "Shred statement", "char": "shred", "kind": "statement"}], "pos": {"boo-001": [599, 109, 329, 384], "cha-a-001": [14, 576, 339, 395], "cha-b-001": [648, 660, 485, 341], "embrace": [953, 675, 234, 227], "flow": [664, 1002, 308, 274], "gli-001": [357, 335, 383, 355], "notabug": [745, 474, 426, 203], "offline": [325, 115, 295, 220], "perfectly": [361, 698, 297, 207], "pix-001": [18, 102, 326, 461], "quiet": [926, 144, 262, 250], "shr-001": [170, 872, 505, 425], "pix-001-np2": [18, 102, 326, 461], "boo-001-np2": [599, 109, 329, 384], "gli-001-np2": [357, 335, 383, 355], "cha-a-001-np2": [14, 576, 339, 395], "cha-b-001-np2": [648, 660, 485, 341], "shr-001-np2": [170, 872, 505, 425]}, "cats": {"single": "Singles", "duo": "Duo packs", "crew": "Crew packs", "complete": "Complete series"}, "stname": {"offline": "Offline is okay.", "quiet": "Quiet mode activated.", "notabug": "Not a bug. A feature.", "perfectly": "Perfectly imperfect.", "embrace": "Embrace the weird.", "flow": "Find your flow."}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+root.classList.add('js');
+const money=n=>'A$'+(Math.round(n*100)/100).toFixed(2);
+const PROD=Object.fromEntries(D.products.map(p=>[p.id,p]));
+const CREW=D.crew, CK=Object.fromEntries(CREW.map(c=>[c.key,c]));
+const CHAR={beyondblue:'Beyond Blue',lifeline:'Lifeline Australia',blackdog:'Black Dog Institute',headspace:'headspace',split:'Split equally between all four'};
+const img=(a,alt,cls)=>{const p=D.pos[a];return `<img ${cls?`class="${cls}"`:''} src="art/${a}.webp" width="${p[2]}" height="${p[3]}" alt="${alt||''}">`};
+const fan=(arts,alt)=>{const n=Math.min(arts.length,6);return `<div class="fan n${n}">`+arts.slice(0,6).map((a,i)=>`<span style="--i:${(i-(n-1)/2).toFixed(1)}">${img(a,i?'':alt)}</span>`).join('')+'</div>'};
+
+/* ---------- storage ---------- */
+let S={items:{},rate:5,gst:false,charity:'beyondblue'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('different-proto-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('different-proto-v1',JSON.stringify(S))}catch(e){}};
+const demo=[];
+
+/* ---------- motion ---------- */
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+let motion=!mq.matches;
+try{const m=localStorage.getItem('different-motion');if(m)motion=m==='on'}catch(e){}
+const mb=$('#motionBtn');
+function setMotion(on){motion=on;root.classList.toggle('motion',on);root.classList.toggle('still',!on);mb.textContent=on?'Motion on':'Motion off';mb.setAttribute('aria-pressed',on);try{localStorage.setItem('different-motion',on?'on':'off')}catch(e){}layoutPin();onScroll()}
+mb.addEventListener('click',()=>setMotion(!motion));
+
+/* ---------- hero ---------- */
+const hero=$('#top'),stage=$('#stage'),inner=$('#stageInner'),heroIn=$('#heroIn');
+const clusterHTML=inner.innerHTML;
+const SL=[{name:'The crew',t:['#191B24','#F4F1E8','#D0F53B','#F44D9E'],kick:['SERIES 01','Six characters'],head:'<span class="u">Normal</span> is overrated.',sub:'Six characters. Different personalities. One world.',giant:'Crew',cta:['#series','Explore Series 01'],cta2:['#crew','Meet the crew']}]
+.concat(CREW.map(c=>({c,name:c.name,t:c.t,kick:[c.id,c.name],head:c.statement.replace(/^(\S+)/,'<span class="u">$1</span>'),sub:c.tag,giant:c.name,cta:['#shop','Shop '+c.name],cta2:['#crew-'+c.key,'Meet '+c.name]})));
+let cur=0,busy=false;
+function paint(i,instant){
+  const s=SL[i];
+  ['--bg','--ink','--a1','--a2'].forEach((v,k)=>hero.style.setProperty(v,s.t[k]));
+  $('#hKick').innerHTML=`<b>${s.kick[0]}</b><span>${s.kick[1]}</span>`;
+  $('#hHead').innerHTML=s.head;$('#hSub').textContent=s.sub;$('#giant').textContent=s.giant;
+  const c1=$('#hCta1'),c2=$('#hCta2');c1.href=s.cta[0];c1.firstElementChild.textContent=s.cta[1];c1.dataset.filterChar=s.c?s.c.key:'';
+  c2.href=s.cta2[0];c2.firstElementChild.textContent=s.cta2[1];
+  if(s.c){inner.className='solo enter';inner.innerHTML=img(s.c.art,s.c.name+', '+s.c.id+', Series 01 artwork','hero-img')+img(s.c.st,s.c.statement,'st-img')}
+  else{inner.className='cluster';inner.innerHTML=clusterHTML}
+  $$('.th').forEach((t,k)=>t.setAttribute('aria-current',k===i));
+  $('#pname').textContent=`${i+1} / ${SL.length} · ${s.name}`;
+}
+function go(i){
+  i=(i+SL.length)%SL.length;if(i===cur||busy)return;cur=i;
+  if(!motion){paint(i);return}
+  busy=true;heroIn.classList.add('swap');
+  setTimeout(()=>{paint(i);heroIn.classList.remove('swap');busy=false},260);
+}
+$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+$$('.th').forEach(t=>t.addEventListener('click',()=>go(+t.dataset.i)));
+hero.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;
+hero.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
+hero.addEventListener('pointerup',e=>{if(sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))}sx=null});
+hero.addEventListener('pointermove',e=>{if(!motion||e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();stage.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));stage.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+$$('.th')[0].setAttribute('aria-current','true');
+
+/* ---------- exploded sheet ---------- */
+const sheet=$('#sheet'),pin=$('#pin'),series=$('#series'),spread=$('#spread');
+let mode='auto',pval=0;
+const sks=$$('.sk');
+function setVectors(){
+  sks.forEach((b,i)=>{const p=D.pos[b.dataset.art];const cx=(p[0]+p[2]/2)/1199-.5,cy=(p[1]+p[3]/2)/1312-.5;const w=sheet.clientWidth;
+    const j=((i*37)%11-5)/5;b.style.setProperty('--ex',(cx*w*.75+j*w*.03).toFixed(1)+'px');b.style.setProperty('--ey',(cy*w*.45+j*w*.02).toFixed(1)+'px');b.style.setProperty('--er',(j*14+cx*20).toFixed(1)+'deg')});
+}
+function setP(p){pval=Math.max(0,Math.min(1,p));sheet.style.setProperty('--p',pval.toFixed(3));spread.value=Math.round(pval*100)}
+function layoutPin(){const on=motion&&innerWidth>=800&&innerHeight>=560;series.classList.toggle('pinned',on);setVectors()}
+function onScroll(){
+  if(mode!=='auto')return;
+  const r=pin.getBoundingClientRect(),vh=innerHeight;
+  if(series.classList.contains('pinned')){const t=-r.top/(r.height-vh);setP((t-.08)/.6)}
+  else if(motion){setP((vh*.75-r.top)/(vh*.9)-.2)}
+}
+spread.addEventListener('input',()=>{mode='manual';setP(spread.value/100)});
+$('#explode').addEventListener('click',()=>{mode='manual';animateTo(1)});
+$('#assemble').addEventListener('click',()=>{mode='manual';animateTo(0)});
+function animateTo(t){if(!motion){setP(t);return}const f=pval,st=performance.now();const step=n=>{const k=Math.min(1,(n-st)/700),e=1-(1-k)**3;setP(f+(t-f)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const ST=Object.fromEntries(D.stickers.map(s=>[s.art,s]));
+sks.forEach(b=>b.addEventListener('click',()=>openSticker(b.dataset.art)));
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+const ro=new ResizeObserver(()=>{layoutPin();onScroll()});ro.observe(sheet);
+
+/* ---------- reveal ---------- */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv').forEach(el=>io.observe(el))}else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg'),dlgBody=$('#dlgBody');
+function openDlg(h,bg){dlgBody.innerHTML=h;dlg.style.setProperty('--dbg',bg||'#232633');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+$('#dlgX').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function openSticker(a){
+  const s=ST[a],c=CK[s.char];
+  const single=D.products.find(p=>p.cat==='single'&&p.arts.length===1&&p.arts[0]===a);
+  const packs=D.products.filter(p=>p.arts.length>1&&p.arts.includes(a));
+  openDlg(`<div class="dl"><div class="dv" style="--dbg:${c.t[0]}">${img(a,s.label)}</div><div class="dc"><p class="plate"><span>${c.id}</span>${s.kind==='character'?'Character':'Statement'}</p><h3>${s.label}</h3><p class="tagline" style="margin:0">${s.kind==='character'?c.tag:'From '+c.name+"'s set"}</p><p>${single.desc}</p><p class="pr">${money(single.price)} <small>illustrative</small></p><button class="btn lime" data-add="${single.id}"><span>Add single to cart</span></button><p class="small">Also in: ${packs.map(p=>p.name).join(', ')}</p></div></div>`,c.t[0]);
+}
+function openProduct(id){
+  const p=PROD[id],c=CK[p.chars[0]];
+  openDlg(`<div class="dl"><div class="dv" style="--dbg:${p.chars.length===1?c.t[0]:'#232633'}">${fan(p.arts,p.name)}</div><div class="dc"><p class="plate"><span>${D.cats[p.cat]}</span>${p.arts.length} sticker${p.arts.length>1?'s':''}</p><h3>${p.name}</h3><p>${p.desc}</p><p class="pr">${money(p.price)} <small>illustrative</small></p><div class="qty" aria-label="Quantity"><button id="pqm" aria-label="Fewer">−</button><span id="pq">1</span><button id="pqp" aria-label="More">+</button></div><button class="btn lime" id="padd"><span>Add to cart</span></button><p class="small">Sizes, vinyl finish and print supplier not chosen yet.</p></div></div>`,p.chars.length===1?c.t[0]:'#232633');
+  let q=1;const pq=$('#pq');
+  $('#pqm').onclick=()=>{q=Math.max(1,q-1);pq.textContent=q};$('#pqp').onclick=()=>{q=Math.min(20,q+1);pq.textContent=q};
+  $('#padd').onclick=()=>{add(id,q);dlg.close()};
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){add(a.dataset.add,1);if(dlg.open&&dlg.contains(a))dlg.close();return}
+  const d=e.target.closest('[data-detail]');if(d){openProduct(d.dataset.detail);return}
+  const fc=e.target.closest('[data-filter-char]');if(fc&&fc.dataset.filterChar){F.char=fc.dataset.filterChar;F.cat='all';renderChips();filter()}
+  const fk=e.target.closest('[data-filter-cat]');if(fk){F.cat=fk.dataset.filterCat;F.char='all';renderChips();filter();$('#shop').scrollIntoView({behavior:motion?'smooth':'auto'})}
+});
+
+/* ---------- shop filters ---------- */
+const F={q:'',char:'all',cat:'all'};
+function renderChips(){
+  $('#charChips').innerHTML=[['all','All characters','']].concat(CREW.map(c=>[c.key,c.name,c.t[0]])).map(([k,n,col])=>`<button class="chip" data-ch="${k}" aria-pressed="${F.char===k}">${col?`<i style="--c:${col}"></i>`:''}${n}</button>`).join('');
+  $('#catChips').innerHTML=[['all','Everything']].concat(Object.entries(D.cats)).map(([k,n])=>`<button class="chip" data-ca="${k}" aria-pressed="${F.cat===k}">${n}</button>`).join('');
+}
+$('#charChips').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){F.char=b.dataset.ch;renderChips();filter()}});
+$('#catChips').addEventListener('click',e=>{const b=e.target.closest('[data-ca]');if(b){F.cat=b.dataset.ca;renderChips();filter()}});
+$('#q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();filter()});
+function filter(){let n=0;$$('.card').forEach(c=>{const ok=(F.char==='all'||c.dataset.chars.split(' ').includes(F.char))&&(F.cat==='all'||c.dataset.cat===F.cat)&&(!F.q||c.dataset.q.includes(F.q));c.hidden=!ok;if(ok)n++});$('#empty').hidden=n>0}
+renderChips();
+
+/* ---------- cart ---------- */
+const drawer=$('#drawer'),scrim=$('#scrim');let step='cart';
+function add(id,q){S.items[id]=(S.items[id]||0)+q;save();step='cart';renderCart();openCart();const cb=$('#cartBtn');cb.animate&&motion&&cb.animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-8deg)'},{transform:'scale(1)'}],{duration:400})}
+function openCart(){drawer.classList.add('on');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');$('#closeCart').focus()}
+function closeCart(){drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true')}
+$('#cartBtn').addEventListener('click',()=>{renderCart();openCart()});$('#closeCart').addEventListener('click',closeCart);scrim.addEventListener('click',closeCart);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+function totals(){const sub=Object.entries(S.items).reduce((t,[id,q])=>t+(PROD[id]?PROD[id].price*q:0),0);const ship=sub===0?0:sub>=40?0:4.95;const elig=S.gst?sub/1.1:sub;const don=Math.round(elig*S.rate)/100;return{sub,ship,elig,don,total:sub+ship}}
+function renderCart(){
+  Object.keys(S.items).forEach(k=>{if(!PROD[k]||S.items[k]<1)delete S.items[k]});
+  const n=Object.values(S.items).reduce((a,b)=>a+b,0);$('#cartCount').textContent=n;
+  const T=totals(),body=$('#dBody'),foot=$('#dFoot');
+  if(step==='done')return;
+  if(!n){$('#dTitle').textContent='Your cart';body.innerHTML='<p>Your cart is empty.</p><p class="small">Pick a character from the crew or grab the complete Series 01.</p>';foot.innerHTML='<a class="btn lime" href="#shop" id="toShop"><span>Browse the shop</span></a>';$('#toShop').onclick=closeCart;return}
+  const sumHTML=`<div class="sum"><span>Subtotal</span><span>${money(T.sub)}</span><span>Shipping <small class="small">(illustrative, free over A$40)</small></span><span>${T.ship?money(T.ship):'Free'}</span><span class="tot">Total</span><span class="tot">${money(T.total)}</span></div>`;
+  if(step==='cart'){
+    $('#dTitle').textContent='Your cart';
+    body.innerHTML=Object.entries(S.items).map(([id,q])=>{const p=PROD[id];return `<div class="line"><div class="lt">${img(p.arts[0],'')}</div><div><h4>${p.name}</h4><div class="qty"><button data-q="${id}" data-d="-1" aria-label="One fewer ${p.name}">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="One more ${p.name}">+</button><button class="rm" data-rm="${id}">Remove</button></div></div><b>${money(p.price*q)}</b></div>`}).join('');
+    foot.innerHTML=sumHTML+`<p class="give">This order would send <b>${money(T.don)}</b> to the charity you choose next. That's ${S.rate}% of eligible sales, paid by us, not added to your total.</p><button class="btn lime" id="toImpact" style="width:100%;justify-content:center;margin-top:12px"><span>Checkout</span></button>`;
+    $('#toImpact').onclick=()=>{step='impact';renderCart()};
+  }else if(step==='impact'){
+    $('#dTitle').textContent='Choose your impact';
+    body.innerHTML=`<p style="margin-top:0">Pick where your order's donation goes. It costs you nothing extra.</p><div class="charities">${Object.entries(CHAR).map(([k,n])=>`<label><input type="radio" name="ch" value="${k}" ${S.charity===k?'checked':''}>${n}</label>`).join('')}</div><p class="small">Illustrative choices only. No partnerships with these organisations exist yet, and permission is needed before their names are used for real.</p>`;
+    foot.innerHTML=`<div class="sum"><span>Eligible sales${S.gst?' (ex GST)':''}</span><span>${money(T.elig)}</span><span>Donation rate</span><span>${S.rate}%</span><span>Going to</span><span id="toName">${CHAR[S.charity]}</span><span class="tot">Donation</span><span class="tot" style="color:var(--lime)">${money(T.don)}</span><span>You pay</span><span><b>${money(T.total)}</b></span></div><button class="btn lime" id="place" style="width:100%;justify-content:center;margin-top:12px"><span>Place demo order</span></button><button class="rm" id="back">Back to cart</button><p class="small">No payment details are collected. Nothing is charged and no real donation is made.</p>`;
+    body.querySelectorAll('input[name=ch]').forEach(r=>r.onchange=()=>{S.charity=r.value;save();$('#toName').textContent=CHAR[S.charity]});
+    $('#back').onclick=()=>{step='cart';renderCart()};
+    $('#place').onclick=()=>{
+      const id='DEMO-'+String(1000+demo.length+1);demo.push({id,charity:S.charity,don:T.don,total:T.total});
+      S.items={};save();step='done';
+      $('#dTitle').textContent='Demo order placed';
+      body.innerHTML=`<p style="font:400 40px/1 var(--disp);text-transform:uppercase;margin:8px 0 12px">Thanks for being different.</p><p>Order <b>${id}</b> would have cost ${money(T.total)} and set aside <b style="color:var(--lime)">${money(T.don)}</b> for ${CHAR[S.charity]}.</p><p class="small">This was a demonstration. No payment was taken and no donation was made.</p>`;
+      foot.innerHTML='<a class="btn lime" href="#impact" id="seeImpact"><span>See the impact page</span></a>';$('#seeImpact').onclick=()=>{closeCart();step='cart'};
+      $('#cartCount').textContent=0;renderImpact();
+    };
+  }
+}
+$('#dBody').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){S.items[q.dataset.q]=Math.min(99,(S.items[q.dataset.q]||0)+ +q.dataset.d);save();renderCart()}const r=e.target.closest('[data-rm]');if(r){delete S.items[r.dataset.rm];save();renderCart()}});
+
+/* ---------- impact ---------- */
+const rate=$('#rate'),gst=$('#gst'),exAmt=$('#exAmt');rate.value=S.rate;gst.checked=S.gst;
+function renderImpact(){
+  $('#rateVal').textContent=S.rate+'%';$('#rateTxt').textContent=S.rate+'%';
+  const a=Math.max(0,+exAmt.value||0),el=S.gst?a/1.1:a;$('#exElig').textContent=money(el);$('#exDon').textContent=money(Math.round(el*S.rate)/100);
+  const tot=demo.reduce((t,d)=>t+d.don,0);$('#demoAcc').textContent=money(tot);
+  const by={beyondblue:0,lifeline:0,blackdog:0,headspace:0};
+  demo.forEach(d=>{if(d.charity==='split')Object.keys(by).forEach(k=>by[k]+=d.don/4);else by[d.charity]+=d.don});
+  const mx=Math.max(...Object.values(by),0.01);
+  $('#bars').innerHTML=Object.entries(by).map(([k,v])=>`<div class="bar"><span>${CHAR[k]}</span><span class="tk"><i style="width:${v/mx*100}%"></i></span><span>${money(v)}</span></div>`).join('');
+  if(demo.length)$('#ledger tbody').innerHTML=demo.map(d=>`<tr><td>${d.id}</td><td>${CHAR[d.charity]}</td><td>${money(d.don)}</td></tr>`).join('');
+}
+rate.addEventListener('input',()=>{S.rate=+rate.value;save();renderImpact();renderCart()});
+gst.addEventListener('change',()=>{S.gst=gst.checked;save();renderImpact();renderCart()});
+exAmt.addEventListener('input',renderImpact);
+
+setMotion(motion);paint(0);renderCart();renderImpact();
+}
+</script>
+</body>
+</html>
