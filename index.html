@@ -200,6 +200,37 @@ input[type=range]{accent-color:var(--lime);width:min(220px,50vw);height:44px}
 .pr{margin:0 0 8px;font-weight:700;font-size:18px}.pr small{font-size:13px;opacity:.7;font-weight:500}
 .ci .btn{margin-top:auto;align-self:flex-start;background:var(--off);color:var(--mid)}
 .empty{padding:40px;text-align:center;border:2px dashed #ffffff30;border-radius:22px}
+/* next drop */
+#nextdrop{background:var(--cy);color:var(--mid)}
+#nextdrop .head h2 i{color:var(--off);-webkit-text-stroke:2px var(--mid)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px;margin-bottom:10px}
+.cd div{background:var(--mid);color:var(--lime);border-radius:20px;padding:16px 8px;text-align:center}
+.cd b{display:block;font:400 clamp(40px,8vw,88px)/1 var(--disp)}
+.cd span{color:var(--off);font-weight:700;font-size:14px}
+.cdnote{font-weight:700;margin:0 0 28px}
+.vote{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.vbox{background:var(--mid);color:var(--off);border-radius:24px;padding:22px}
+.vbox h3{font-size:30px;margin-bottom:4px;color:var(--lime)}
+.vbox>p{margin:0 0 12px}
+.rrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff14}
+.rth{width:48px;height:48px;display:grid;place-items:center}.rth img{max-height:46px;width:auto}
+.stars{display:flex}
+.stars button{width:36px;height:44px;border:0;background:none;font-size:24px;color:#ffffff40;padding:0}
+.stars button.on{color:var(--ye)}
+.mchips{display:flex;flex-wrap:wrap;gap:8px}
+.mchip{min-height:44px;border-radius:14px;border:2px solid #ffffff30;background:transparent;padding:6px 12px;text-align:left;font-weight:700;display:flex;flex-direction:column}
+.mchip small{font-weight:500;opacity:.75;font-size:13px}
+.mchip[aria-pressed=true]{background:var(--c);color:var(--mid);border-color:var(--c)}
+.sports{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sport{position:relative}
+.sport input{position:absolute;opacity:0}
+.sport span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffff30;font-weight:700;cursor:pointer}
+.sport input:checked+span{background:var(--lime);color:var(--mid);border-color:var(--lime)}
+.sport input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+.vres{margin-top:16px;background:#ffffff12;border-radius:16px;padding:14px;font-size:15px}
+.parents{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--mid);color:var(--off);border-radius:24px;padding:20px 22px}
+.parents p{margin:0;flex:1 1 320px}
+.parents .btn{background:var(--lime);color:var(--mid)}
 /* impact */
 #impact{background:var(--vio);color:#fff}
 #impact .head h2 i{color:var(--lime)}
@@ -280,7 +311,7 @@ dialog::backdrop{background:#000b}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="DIFFERENT. home">DIFFERENT<b>.</b></a>
     <nav class="links" aria-label="Main">
-      <a href="#shop">Shop</a><a href="#crew">Meet the Crew</a><a href="#collections">Collections</a><a href="#impact">Our Impact</a><a href="#about">About</a>
+      <a href="#shop">Shop</a><a href="#crew">Meet the Crew</a><a href="#collections">Collections</a><a href="#nextdrop">Next Drop</a><a href="#impact">Our Impact</a><a href="#about">About</a>
     </nav>
     <div class="tools">
       <button class="icon-btn" id="motionBtn" aria-pressed="true" title="Turn animation on or off">Motion on</button>
@@ -548,6 +579,31 @@ dialog::backdrop{background:#000b}
   </div>
 </section>
 
+
+<section class="band" id="nextdrop">
+  <div class="wrap">
+    <div class="head"><h2>Series 02 <i>drops in</i></h2><p>Each season drops all at once. Series 01 is out now and stays available until Series 02 lands, so nobody has to rush.</p></div>
+    <div class="cd" id="cd" data-drop="2027-03-27T10:00:00+10:00">
+      <div><b id="cdD">--</b><span>days</span></div><div><b id="cdH">--</b><span>hours</span></div><div><b id="cdM">--</b><span>minutes</span></div><div><b id="cdS">--</b><span>seconds</span></div>
+    </div>
+    <p class="cdnote" id="cdWhen">Saturday 27 March 2027, 10 am Brisbane time. Demo date, not confirmed.</p>
+    <div class="vote">
+      <div class="vbox">
+        <h3>Rate the crew</h3><p>Who should get more stickers next season? Tap the stars.</p>
+        <div class="rrow" data-c="pixel"><span class="rth"><img class="" src="art/pix-001-np2.webp" width="326" height="461" alt="" loading=lazy decoding="async"></span><b>Pixel</b><span class="stars" role="radiogroup" aria-label="Rate Pixel"><button role="radio" aria-checked="false" data-v="1" aria-label="1 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="2" aria-label="2 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="3" aria-label="3 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="4" aria-label="4 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="5" aria-label="5 out of 5">&#9733;</button></span></div><div class="rrow" data-c="boo"><span class="rth"><img class="" src="art/boo-001-np2.webp" width="329" height="384" alt="" loading=lazy decoding="async"></span><b>Boo</b><span class="stars" role="radiogroup" aria-label="Rate Boo"><button role="radio" aria-checked="false" data-v="1" aria-label="1 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="2" aria-label="2 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="3" aria-label="3 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="4" aria-label="4 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="5" aria-label="5 out of 5">&#9733;</button></span></div><div class="rrow" data-c="glitch"><span class="rth"><img class="" src="art/gli-001-np2.webp" width="383" height="355" alt="" loading=lazy decoding="async"></span><b>Glitch</b><span class="stars" role="radiogroup" aria-label="Rate Glitch"><button role="radio" aria-checked="false" data-v="1" aria-label="1 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="2" aria-label="2 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="3" aria-label="3 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="4" aria-label="4 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="5" aria-label="5 out of 5">&#9733;</button></span></div><div class="rrow" data-c="chaosa"><span class="rth"><img class="" src="art/cha-a-001-np2.webp" width="339" height="395" alt="" loading=lazy decoding="async"></span><b>Nova</b><span class="stars" role="radiogroup" aria-label="Rate Nova"><button role="radio" aria-checked="false" data-v="1" aria-label="1 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="2" aria-label="2 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="3" aria-label="3 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="4" aria-label="4 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="5" aria-label="5 out of 5">&#9733;</button></span></div><div class="rrow" data-c="chaosb"><span class="rth"><img class="" src="art/cha-b-001-np2.webp" width="485" height="341" alt="" loading=lazy decoding="async"></span><b>Riot</b><span class="stars" role="radiogroup" aria-label="Rate Riot"><button role="radio" aria-checked="false" data-v="1" aria-label="1 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="2" aria-label="2 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="3" aria-label="3 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="4" aria-label="4 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="5" aria-label="5 out of 5">&#9733;</button></span></div><div class="rrow" data-c="shred"><span class="rth"><img class="" src="art/shr-001-np2.webp" width="505" height="425" alt="" loading=lazy decoding="async"></span><b>Shred</b><span class="stars" role="radiogroup" aria-label="Rate Shred"><button role="radio" aria-checked="false" data-v="1" aria-label="1 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="2" aria-label="2 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="3" aria-label="3 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="4" aria-label="4 out of 5">&#9733;</button><button role="radio" aria-checked="false" data-v="5" aria-label="5 out of 5">&#9733;</button></span></div>
+      </div>
+      <div class="vbox">
+        <h3>Pick the next statements</h3><p>Choose up to three messages you'd stick on your stuff. The most popular become Series 02 designs.</p>
+        <div class="mchips" id="mchips"><button class="mchip" aria-pressed="false" data-m="pixel:Social battery: 1%" style="--c:#FF7947">Social battery: 1%<small>Pixel</small></button><button class="mchip" aria-pressed="false" data-m="pixel:Mentally buffering" style="--c:#FF7947">Mentally buffering<small>Pixel</small></button><button class="mchip" aria-pressed="false" data-m="boo:It&#x27;s okay to need space" style="--c:#7448DA">It&#x27;s okay to need space<small>Boo</small></button><button class="mchip" aria-pressed="false" data-m="boo:The world is a little loud" style="--c:#7448DA">The world is a little loud<small>Boo</small></button><button class="mchip" aria-pressed="false" data-m="glitch:Still in beta" style="--c:#00C9DF">Still in beta<small>Glitch</small></button><button class="mchip" aria-pressed="false" data-m="glitch:Overthinking.exe" style="--c:#00C9DF">Overthinking.exe<small>Glitch</small></button><button class="mchip" aria-pressed="false" data-m="chaosa:Beautifully unfinished" style="--c:#FFD83D">Beautifully unfinished<small>Nova</small></button><button class="mchip" aria-pressed="false" data-m="chaosa:Messy is magic" style="--c:#FFD83D">Messy is magic<small>Nova</small></button><button class="mchip" aria-pressed="false" data-m="chaosb:Normal is overrated" style="--c:#F44D9E">Normal is overrated<small>Riot</small></button><button class="mchip" aria-pressed="false" data-m="chaosb:Colour outside the lines" style="--c:#F44D9E">Colour outside the lines<small>Riot</small></button><button class="mchip" aria-pressed="false" data-m="shred:Keep rolling" style="--c:#A8EF00">Keep rolling<small>Shred</small></button><button class="mchip" aria-pressed="false" data-m="shred:Fall. Get up. Repeat" style="--c:#A8EF00">Fall. Get up. Repeat<small>Shred</small></button></div>
+        <h3 style="margin-top:20px">Where should Shred ride next?</h3>
+        <div class="sports" role="radiogroup" aria-label="Shred's next sport"><label class="sport"><input type="radio" name="sport" value="Surfing"><span>Surfing</span></label><label class="sport"><input type="radio" name="sport" value="Snowboarding"><span>Snowboarding</span></label><label class="sport"><input type="radio" name="sport" value="BMX"><span>BMX</span></label><label class="sport"><input type="radio" name="sport" value="Mountain biking"><span>Mountain biking</span></label></div>
+        <div class="vres" id="vres">No votes yet. Your picks are saved on this device only. Voting is anonymous: no name, email or account, ever.</div>
+      </div>
+    </div>
+    <div class="parents"><p><b>Parents and guardians only:</b> want a heads-up when Series 02 drops? In the live store this would be an email sign-up for parents and guardians, and nobody under 16 can sign up or create an account. This demo doesn't collect anything.</p><button class="btn" id="notify"><span>Remind me (demo)</span></button></div>
+  </div>
+</section>
+
 <section class="band" id="impact">
   <div class="wrap">
     <div class="head"><h2>Your purchase. <i>Your impact.</i></h2><p>A proposed 5% of eligible sales goes to the youth mental health organisation each customer picks, at no extra cost to them. The business funds it.</p></div>
@@ -590,13 +646,14 @@ dialog::backdrop{background:#000b}
     <div class="cols">
       <div class="note"><h3>What we make</h3><p>Premium collectible stickers with original characters and statements, built for laptops, drink bottles, skate decks and desks. Clothing and other merch come later, only for designs people actually love.</p></div>
       <div class="note"><h3>Why it matters</h3><p>Every character carries a feeling most young people know: needing a break, needing quiet, getting it wrong, being a bit weird. No labels, no lectures. Just good stuff that says it for you.</p></div>
+      <div class="note" id="privacy"><h3>Kids' privacy</h3><p>We don't collect personal information from children. Nobody under 16 can create an account or sign up for anything. Only parents and guardians can give contact or order details. Voting and ratings are anonymous and never ask for a name, email or age.</p></div>
       <div class="note"><h3>Prototype status</h3><p>DIFFERENT. is a working name, not yet checked for trademark or domain. The artwork is a presentation concept that still needs clearance, print-ready masters and physical samples before anything is sold.</p></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.3 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist.</p></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top">DIFFERENT<b>.</b></a><p>Normal is overrated. Prototype v1.4 · 13 Dec 2026. Built for internal review only. Charity names are shown as illustrative options; no partnerships or endorsements exist. We collect no personal information from anyone under 16: <a href="#privacy">kids' privacy</a>.</p></div></footer>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
@@ -785,6 +842,33 @@ function renderImpact(){
 rate.addEventListener('input',()=>{S.rate=+rate.value;save();renderImpact();renderCart()});
 gst.addEventListener('change',()=>{S.gst=gst.checked;save();renderImpact();renderCart()});
 exAmt.addEventListener('input',renderImpact);
+
+
+/* ---------- next drop countdown + votes ---------- */
+const cdEl=$('#cd'),drop=new Date(cdEl.dataset.drop).getTime();
+function tick(){const ms=Math.max(0,drop-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $('#cdD').textContent=d;$('#cdH').textContent=String(h).padStart(2,'0');$('#cdM').textContent=String(m).padStart(2,'0');$('#cdS').textContent=String(s).padStart(2,'0');
+  if(ms===0)$('#cdWhen').textContent='Series 02 is out now.'}
+tick();setInterval(tick,1000);
+const V={rate:{},msgs:[],sport:''};
+try{Object.assign(V,JSON.parse(localStorage.getItem('different-votes-v1')||'{}'))}catch(e){}
+const saveV=()=>{try{localStorage.setItem('different-votes-v1',JSON.stringify(V))}catch(e){}};
+function renderVotes(){
+  $$('.rrow').forEach(r=>{const v=V.rate[r.dataset.c]||0;r.querySelectorAll('.stars button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=v);b.setAttribute('aria-checked',String(+b.dataset.v===v))})});
+  $$('.mchip').forEach(b=>b.setAttribute('aria-pressed',String(V.msgs.includes(b.dataset.m))));
+  $$('input[name=sport]').forEach(i=>{i.checked=i.value===V.sport});
+  const rated=Object.entries(V.rate).filter(([k,v])=>v).sort((a,b)=>b[1]-a[1]);
+  const parts=[];
+  if(rated.length)parts.push('Your top rated: <b>'+CK[rated[0][0]].name+'</b>');
+  if(V.msgs.length)parts.push('Your statements: <b>'+V.msgs.map(m=>m.split(':').slice(1).join(':')).join(', ')+'</b>');
+  if(V.sport)parts.push('Shred goes <b>'+V.sport.toLowerCase()+'</b>');
+  $('#vres').innerHTML=parts.length?parts.join('<br>')+'<br><span class="small">Saved on this device only. In the live store, everyone\'s votes would be counted together, anonymously.</span>':'No votes yet. Your picks are saved on this device only.';
+}
+$$('.rrow').forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=+b.dataset.v;V.rate[r.dataset.c]=V.rate[r.dataset.c]===v?0:v;saveV();renderVotes()}));
+$('#mchips').addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;const m=b.dataset.m,i=V.msgs.indexOf(m);if(i>=0)V.msgs.splice(i,1);else{if(V.msgs.length>=3)V.msgs.shift();V.msgs.push(m)}saveV();renderVotes()});
+$$('input[name=sport]').forEach(i=>i.addEventListener('change',()=>{V.sport=i.value;saveV();renderVotes()}));
+$('#notify').addEventListener('click',()=>{$('#notify').firstElementChild.textContent='Demo only, nothing saved'});
+renderVotes();
 
 setMotion(motion);paint(0);renderCart();renderImpact();
 }
